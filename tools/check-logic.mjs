@@ -50,7 +50,7 @@ const getKo = (n) => { if (!koCache.has(n)) koCache.set(n, koBlocks(path.join(RO
 for (let n = 1; n <= 5; n++) {
   const lf = path.join(ROOT, 'logic', `part${n}.md`);
   const ko = getKo(n);
-  const proofIds = [...ko.keys()].filter((k) => /^e\dp\d+(d|c)\d*$/.test(k));
+  const proofIds = [...ko.keys()].filter((k) => /^e\dp\d+(d|c|s)\d*(_\d)?$/.test(k));
   if (!fs.existsSync(lf)) { console.log(`부 ${n}: 논증 없음 (0/${proofIds.length})`); continue; }
   const blocks = logicBlocks(lf);
   const seen = new Set();
