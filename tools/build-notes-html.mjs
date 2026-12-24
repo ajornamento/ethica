@@ -7,10 +7,11 @@ const GROUPS = [
   ['읽기', [['reading-guide', '읽기 순서 가이드'], ['glossary-quick', '핵심어 12가지'], ['diagrams', '개념 도식·표'], ['notation', '논증 표기법'], ['qa', '질문과 답'], ['part1-summary', '1부 요약'], ['part2-summary', '2부 요약'], ['part3-summary', '3부 요약'], ['part4-summary', '4부 요약'], ['part5-summary', '5부 요약']]],
   ['자가 점검', [['quiz-part1', '1부 문제'], ['quiz-part2', '2부 문제'], ['quiz-part3', '3부 문제'], ['quiz-part4', '4부 문제'], ['quiz-part5', '5부 문제']]],
   ['번역 검토 노트', [['review-part1', '1부 검토 노트'], ['review-part2', '2부 검토 노트'], ['review-part3', '3부 검토 노트'], ['review-part4', '4부 검토 노트'], ['review-part5', '5부 검토 노트'], ['review-all', '1~5부 전체 검토']]],
+  ['신학정치론', [['ttp-guide', '신학정치론으로 읽는 에티카'], ['ttp-ethica-map', '신학정치론 ↔ 에티카 대응표'], ['ttp-terms', '신학정치론 번역어 노트'], ['ttp-alignment', '영어·라틴어 단락 대조']]],
   ['참고', [['dependency-map', '정리 의존 관계 지도']]],
 ];
 
-export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec, log }) {
+export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec, log, ttpIds }) {
   const dir = path.join(OUT, 'notes');
   fs.mkdirSync(dir, { recursive: true });
   const names = new Set(GROUPS.flatMap(([, g]) => g.map(([n]) => n)));
@@ -28,6 +29,14 @@ export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec
       stat.links++;
       if (!ids.has(id)) { stat.broken++; log.push(`  깨진 링크(notes/${cur}): part${n}#${id}`); }
       return `../part${n}.html#${id}`;
+    }
+    m = u.match(/^\.\.\/ttp\/(?:ko|en|la)\/ch(\d\d)\.md(?:#(.+))?$/);
+    if (m) {
+      const n = +m[1], id = m[2] ? decodeURIComponent(m[2]) : '';
+      if (!id) return `../ttp/ch${m[1]}.html`;
+      stat.links++;
+      if (!ttpIds?.get(n)?.has(id)) { stat.broken++; log.push(`  깨진 링크(notes/${cur}): ttp ch${m[1]}#${id}`); }
+      return `../ttp/ch${m[1]}.html#${id}`;
     }
     if (/^\.\.\/nl\//.test(u)) return null;
     m = u.match(/^([\w-]+)\.md(#.*)?$/);

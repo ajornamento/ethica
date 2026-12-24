@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildNotes } from './build-notes-html.mjs';
+import { buildTtp } from './build-ttp-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'html');
@@ -82,7 +83,7 @@ function col(cls, blk, doc, ctx) {
   return `<div class="${cls}">${ps.join('')}${fns}</div>`;
 }
 
-function shell({ title, part, prev, next, body, tocHtml, base = '' }) {
+function shell({ title, part, prev, next, body, tocHtml, base = '', lite = false }) {
   const nav = (p, txt) => (p ? `<a href="${p.href}">${txt} ${esc(p.label)}</a>` : '');
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -103,12 +104,13 @@ function shell({ title, part, prev, next, body, tocHtml, base = '' }) {
 <body data-part="${part}" data-base="${base}">
 <header class="bar">
 <a href="${base}index.html">목차</a>
+<a href="${base}ttp/index.html">신학정치론</a>
 <a href="${base}notes/index.html">노트</a>
 ${tocHtml ? '<button id="tocbtn" type="button">항목 ▾</button>' : ''}
 ${nav(prev, '←')}
 ${nav(next, '→')}
 <span class="sp"></span>
-${part ? '<label><input type="checkbox" id="t-en" checked> 영어</label>\n<label><input type="checkbox" id="t-la" checked> 라틴어</label>\n<label><input type="checkbox" id="t-lg" checked> 논증</label>\n<label><input type="checkbox" id="t-gl" checked> 해설</label>\n<button id="gl-all" type="button">논증·해설 모두 펼치기</button>\n<label><input type="checkbox" id="t-hr"> 읽은 것 숨기기</label>\n<span id="prog"></span>' : ''}
+${part ? '<label><input type="checkbox" id="t-en" checked> 영어</label>\n<label><input type="checkbox" id="t-la" checked> 라틴어</label>\n' + (lite ? '' : '<label><input type="checkbox" id="t-lg" checked> 논증</label>\n<label><input type="checkbox" id="t-gl" checked> 해설</label>\n<button id="gl-all" type="button">논증·해설 모두 펼치기</button>\n') + '<label><input type="checkbox" id="t-hr"> 읽은 것 숨기기</label>\n<span id="prog"></span>' : ''}
 <span class="fz"><button id="fz-m" type="button" title="글자 작게" aria-label="글자 작게">가−</button><button id="fz-r" type="button" title="기본 크기로" aria-label="글자 크기 기본으로">100%</button><button id="fz-p" type="button" title="글자 크게" aria-label="글자 크게">가+</button></span>
 <button id="b-copy" type="button" title="이 페이지의 주소를 복사합니다" hidden>주소 복사</button>
 <button id="b-install" type="button" title="폰이나 PC의 홈 화면에 앱처럼 추가합니다" hidden>홈 화면에 추가</button>
@@ -293,6 +295,8 @@ const idx = [
   '<ul>',
   ...built.map((b) => `<li><a href="part${b.n}.html">${esc(b.ko.title)}</a> <small>블록 ${b.stat.blocks}개</small> <small class="prog" data-part="${b.n}" data-total="${b.blkCount}"></small><br><small>${b.ko.sections.map((s, i) => `<a href="part${b.n}.html#sec${i + 1}">${esc(s.title)}</a>`).join(' · ')}</small></li>`),
   '</ul>',
+  '<h2>신학정치론</h2>',
+  '<ul><li><a href="ttp/index.html">『신학정치론』 한국어 번역 (서문·1~20장)</a> <small>에티카와 따로 읽는 별도 번역</small></li></ul>',
   '<p class="note">읽은 곳 표시는 각 부 페이지에서 블록 오른쪽 위의 ○를 눌러 합니다(이 브라우저에만 저장). <button id="rd-reset" type="button">읽음 표시 모두 지우기</button></p>',
   '<p class="note">용어집·검토 노트·읽기 가이드는 <a href="notes/index.html">노트</a>에 있습니다.</p>',
   '<p class="note" id="appnote" hidden>이 사이트를 폰이나 PC의 홈 화면에 앱처럼 추가해 두고 열 수 있습니다. <button id="b-install2" type="button">홈 화면에 추가</button> <button id="b-copy2" type="button">주소 복사</button> 한 번 열어 본 페이지는 인터넷이 없어도 열립니다.</p>',
@@ -303,8 +307,9 @@ fs.writeFileSync(path.join(OUT, 'index.html'), shell({ title: '에티카 — 한
 
 const slug = (s) => s.toLowerCase().replace(/\s+/g, '-');
 const enSec = new Map(built.flatMap((b) => b.enTitles.map((s, i) => [b.n + '|' + slug(s), `sec${i + 1}`])));
-const nres = buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle: SEC_BY_TITLE, enSec, log });
-fs.writeFileSync(path.join(OUT, 'search-index.js'), 'window.ETHICA_IDX=' + JSON.stringify(built.flatMap((b) => b.idx)) + ';\n');
+const tres = buildTtp({ ROOT, OUT, shell, esc, log });
+const nres = buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle: SEC_BY_TITLE, enSec, log, ttpIds: tres.ids });
+fs.writeFileSync(path.join(OUT, 'search-index.js'), 'window.ETHICA_IDX=' + JSON.stringify(built.flatMap((b) => b.idx).concat(tres.idx)) + ';\n');
 for (const f of ['style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', '.nojekyll']) fs.copyFileSync(path.join(ROOT, 'tools', 'html-assets', f), path.join(OUT, f));
 
 for (const b of built) {
@@ -315,5 +320,6 @@ for (const b of built) {
 }
 for (const l of log.filter((x) => x.startsWith('  '))) console.log(l);
 console.log(`링크 ${total}개 검사, 깨진 링크 ${broken}개`);
+console.log(`신학정치론 ${tres.stat.pages}개 페이지, 단락 ${tres.stat.paras}개, 링크 ${tres.stat.links}개 검사, 깨진 링크 ${tres.stat.broken}개`);
 console.log(`노트 ${nres.pages}개 페이지, 링크 ${nres.links}개 검사, 깨진 링크 ${nres.broken}개`);
-if (broken || nres.broken) process.exitCode = 1;
+if (broken || nres.broken || tres.stat.broken) process.exitCode = 1;

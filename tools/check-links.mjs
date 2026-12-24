@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const files = [];
-for (const d of ['en', 'la', 'nl', 'ko', 'notes']) {
+for (const d of ['en', 'la', 'nl', 'ko', 'notes', 'ttp/en', 'ttp/la', 'ttp/ko']) {
   if (!fs.existsSync(path.join(ROOT, d))) continue;
   for (const f of fs.readdirSync(path.join(ROOT, d))) if (f.endsWith('.md')) files.push(path.join(d, f));
 }

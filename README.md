@@ -19,9 +19,11 @@
 | `notes/` | 학습 가이드(읽기 순서, 핵심어, 부별 요약, 개념 도식·표 `diagrams.md`, 질문과 답 `qa.md`), 자가 점검 문제집(`quiz-part1.md` ~ `quiz-part5.md`), 용어집, 검토 노트, 의존 관계 지도 | 직접 작성 (`dependency-map.md`만 `tools/build-dependency-map.mjs`로 자동 생성) |
 | `gloss/part1.md` ~ `part5.md` | 정리·증명 해설(현대 한국어, 번역문 아래 접이식으로 HTML에 표시). 형식은 `ko/`와 같은 앵커. 작성 원칙은 `notes/gloss-guide.md`, 검사는 `node tools/check-gloss.mjs` | 직접 작성 |
 | `index.html` | 맨 위 폴더에서 바로 열 수 있게 `html/index.html`로 보내 주는 입구 (직접 작성, 고칠 일 없음) | 직접 작성 |
-| `html/` | 한국어 번역 + 해설 + 라틴어·영어 대조 보기, 항목별 의존 관계, 검색(`search-index.js`), 읽은 곳 표시, `html/notes/`에 용어집·검토 노트·문제집 등 (`html/index.html`을 브라우저로 열기) | 자동 생성, 직접 수정 금지 |
+| `html/` | 한국어 번역 + 해설 + 라틴어·영어 대조 보기, 항목별 의존 관계, 검색(`search-index.js`), 읽은 곳 표시, `html/notes/`에 용어집·검토 노트·문제집 등 `html/ttp/`에 『신학정치론』 번역 (`html/index.html`을 브라우저로 열기) | 자동 생성, 직접 수정 금지 |
 | `logic/part1.md` ~ | 증명·따름정리의 **논증 구조**(단계·기호·근거 열, 번역문 아래 접이식으로 HTML에 표시). 1~5부 전체(한 줄짜리 증명 제외) + 논증이 있는 주석 일부. 같은 앵커 ID, 표기법은 `notes/notation.md`, 검사는 `node tools/check-logic.mjs` | 직접 작성 |
-| `tools/build-html.mjs` | `ko/`·`la/`·`en/`·`gloss/`·`logic/`·`notes/` md → `html/` 생성 (`node tools/build-html.mjs`). 의존 관계·검색 색인도 여기서 만듭니다. 노트 변환은 `tools/build-notes-html.mjs`, 화면 자원(`app.js`, `style.css`)은 `tools/html-assets/` | 직접 작성 |
+| `ttp/la/ch00.md` ~ `ch20.md`, `ttp/en/…` | 『신학정치론』 서문·1~20장의 라틴어(spinozaetnous.org, Gebhardt판 전사, CC BY-NC 2.0 FR)·영어(Elwes 역, PG #989~992). 원문은 `document/신학정치론/` | 자동 생성(`node tools/convert-ttp.mjs`), 직접 수정 금지 |
+| `ttp/ko/ch00.md` ~ `ch20.md` | 『신학정치론』 한국어 번역(저본 라틴어). 번역이 한 줄이라도 있으면 변환기가 덮어쓰지 않음. 검사는 `node tools/check-ttp.mjs`. 개요·대응표는 `notes/ttp-guide.md`, `notes/ttp-ethica-map.md` | **여기에 번역** |
+| `tools/build-html.mjs` | `ko/`·`la/`·`en/`·`gloss/`·`logic/`·`notes/` md → `html/` 생성 (`node tools/build-html.mjs`). 의존 관계·검색 색인도 여기서 만듭니다. 노트 변환은 `tools/build-notes-html.mjs`, 신학정치론 변환은 `tools/build-ttp-html.mjs`, 화면 자원(`app.js`, `style.css`)은 `tools/html-assets/` | 직접 작성 |
 | `tools/build-dependency-map.mjs` | `ko/` 인용 링크 → `notes/dependency-map.md` | 직접 작성 |
 | `tools/check-links.mjs`, `tools/check-gloss.mjs`, `tools/check-logic.mjs` | md 내부 링크 검사, 해설 검사(ID·길이·금지어·링크·커버리지), 논증 층 검사(ID·단계 번호·단계 참조·번역문이 인용한 근거의 누락) | 직접 작성 |
 | `tools/convert.mjs`, `convert-la.mjs`, `convert-nl.mjs`, `lib-align.mjs` | 영어·라틴어·네덜란드어 원문 → md 변환과 판본 대조 | 직접 작성 |
@@ -85,7 +87,7 @@ node tools/check-logic.mjs            # 논증 구조 층 검사
 - 번역자 Nico van Suchtelen(Wereldbibliotheek). 서문(Voorwoord)에 "October 1915"로 날짜가 적혀 있습니다 (`notes/nl-voorwoord.md`).
 - 본문 `( )`는 스피노자 자신의 삽입이고 `[ ]`는 번역자의 보충입니다. 마크다운과 겹치지 않도록 `\[ \]`로 이스케이프했습니다.
 - 번역자 주 82개는 `notes/nl-aanteekeningen.md`에 모았고 본문에서 `[A5]` 식 표시로 링크됩니다. 용어 선택 근거(substantie, attribuut, bestaanswijzen 등)가 들어 있습니다.
-- `Handeling ter verbetering van het verstand`(지성교정론) 서문은 `notes/nl-inleiding-verbetering.md`에 따로 있습니다.
+- `Handeling ter verbetering van het verstand`(지성개선론) 서문은 `notes/nl-inleiding-verbetering.md`에 따로 있습니다.
 - 라벨은 네덜란드어 그대로입니다 (Grondwaarheid=공리, Stelling=정리, Bewijs=증명, Gevolg=따름정리, Opmerking=주석, Toelichting=설명, Aanhangsel=부록).
 - 원문의 오류·차이를 그대로 보존했습니다: 3부에는 요청(Postulaat) II가 없고(다른 곳에서 인용도 없음), 2부의 둘째 `Stelling XXVI`은 36번으로 보정했으며, 4부 정리 23은 정리 진술 없이 증명 문장만 실려 있습니다. 증명 라벨이 빠진 E1P35, E3P6, E4P8의 증명은 직전 정리 뒤 무표시 문단으로 보고 증명으로 처리했습니다.
 - 영어·라틴어판과의 구조 차이 13건은 `notes/alignment-nl-en.md`에 있습니다.

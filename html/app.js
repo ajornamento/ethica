@@ -115,7 +115,7 @@
     var html = '<p class="qinfo">' + hits.length + '건' + (hits.length > 40 ? ' (앞 40건)' : '') + '</p>';
     hits.slice(0, 40).forEach(function (h) {
       var e = h[2], inKo = terms.some(function (t) { return e[3].toLowerCase().indexOf(t) >= 0; });
-      html += '<a class="qhit" href="' + base + 'part' + e[0] + '.html#' + e[1] + '"><b>' + esc(e[2]) + '</b>' + (inKo ? '' : ' <em>해설</em>') + '<span>' + snippet(inKo ? e[3] : e[4], terms) + '</span></a>';
+      html += '<a class="qhit" href="' + base + (typeof e[0] === 'string' ? e[0] : 'part' + e[0]) + '.html#' + e[1] + '"><b>' + esc(e[2]) + '</b>' + (inKo ? '' : ' <em>해설</em>') + '<span>' + snippet(inKo ? e[3] : e[4], terms) + '</span></a>';
     });
     qres.innerHTML = html;
     qres.hidden = false;
