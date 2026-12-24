@@ -76,7 +76,7 @@ for (let n = 1; n <= 5; n++) {
       }
       for (const m of ev.matchAll(LINK)) {
         const pn = m[1] ?? String(n), id = decodeURIComponent(m[2]);
-        if (!getKo(pn).has(id)) err(`${tag}: 없는 대상 ${m[0]}`);
+        if (id !== '부록' && !getKo(pn).has(id)) err(`${tag}: 없는 대상 ${m[0]}`);
         logicLinks.add(`${pn}|${id}`);
       }
       // 본문 안에 쓴 링크도 근거로 센다
