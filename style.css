@@ -79,6 +79,24 @@ details.gloss summary { cursor: pointer; color: var(--accent); font-weight: bold
 details.gloss[open] summary { margin-bottom: .3rem; }
 details.gloss p { margin: 0 0 .5em; }
 body.no-gl details.gloss { display: none; }
+details.logic { margin: .2rem 0 .6rem; padding: .3rem .8rem; background: var(--panel); border-left: 3px solid var(--muted); border-radius: 0 6px 6px 0; font-size: .93em; line-height: 1.7; }
+details.logic summary { cursor: pointer; color: var(--muted); font-weight: bold; font-size: .9em; user-select: none; }
+details.logic[open] summary { margin-bottom: .3rem; }
+details.logic .lgd { margin: 0 0 .5em; font-size: .85em; color: var(--muted); }
+details.logic .steps { display: block; }
+details.logic .st { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .12rem 0 .12rem calc(var(--d, 0) * 1.4rem); }
+details.logic .st .tx { flex: 1 1 auto; min-width: 0; }
+details.logic .st .ev { flex: 0 0 auto; text-align: right; white-space: nowrap; color: var(--muted); font-size: .9em; }
+details.logic .st .ev a::before { content: '['; }
+details.logic .st .ev a::after { content: ']'; }
+details.logic .st .ev a + a { margin-left: .3rem; }
+details.logic .st.cn .tx { font-weight: bold; }
+details.logic .st.as .tx { font-style: italic; }
+body.no-lg details.logic { display: none; }
+@media (max-width: 720px) {
+  details.logic .st { flex-direction: column; gap: 0; }
+  details.logic .st .ev { text-align: left; white-space: normal; padding-left: 1.2rem; }
+}
 #qres { position: fixed; top: 2.6rem; right: 1rem; z-index: 20; width: min(40rem, calc(100vw - 2rem)); max-height: 70vh; overflow-y: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,.18); padding: .3rem .5rem; font-size: .875rem; }
 #qres[hidden] { display: none; }
 #qres .qinfo { margin: .2rem 0; color: var(--muted); }
@@ -144,6 +162,7 @@ details.deps a { white-space: nowrap; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .blk { break-inside: avoid; }
   details.gloss:not([open]) { display: none; }
+  details.logic:not([open]) { display: none; }
   details.deps:not([open]) { display: none; }
 }
 [hidden] { display: none !important; }
