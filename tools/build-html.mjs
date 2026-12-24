@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildNotes } from './build-notes-html.mjs';
 import { buildTtp } from './build-ttp-html.mjs';
+import { buildTdie } from './build-tdie-html.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'html');
@@ -105,6 +106,7 @@ function shell({ title, part, prev, next, body, tocHtml, base = '', lite = false
 <header class="bar">
 <a href="${base}index.html">목차</a>
 <a href="${base}ttp/index.html">신학정치론</a>
+<a href="${base}tdie/index.html">지성개선론</a>
 <a href="${base}notes/index.html">노트</a>
 ${tocHtml ? '<button id="tocbtn" type="button">항목 ▾</button>' : ''}
 ${nav(prev, '←')}
@@ -297,6 +299,8 @@ const idx = [
   '</ul>',
   '<h2>신학정치론</h2>',
   '<ul><li><a href="ttp/index.html">『신학정치론』 한국어 번역 (서문·1~20장)</a> <small>에티카와 따로 읽는 별도 번역</small></li></ul>',
+  '<h2>지성개선론</h2>',
+  '<ul><li><a href="tdie/index.html">『지성개선론』 한국어 번역 (§1~§110)</a> <small>에티카와 따로 읽는 별도 번역</small></li></ul>',
   '<p class="note">읽은 곳 표시는 각 부 페이지에서 블록 오른쪽 위의 ○를 눌러 합니다(이 브라우저에만 저장). <button id="rd-reset" type="button">읽음 표시 모두 지우기</button></p>',
   '<p class="note">용어집·검토 노트·읽기 가이드는 <a href="notes/index.html">노트</a>에 있습니다.</p>',
   '<p class="note" id="appnote" hidden>이 사이트를 폰이나 PC의 홈 화면에 앱처럼 추가해 두고 열 수 있습니다. <button id="b-install2" type="button">홈 화면에 추가</button> <button id="b-copy2" type="button">주소 복사</button> 한 번 열어 본 페이지는 인터넷이 없어도 열립니다.</p>',
@@ -308,8 +312,9 @@ fs.writeFileSync(path.join(OUT, 'index.html'), shell({ title: '에티카 — 한
 const slug = (s) => s.toLowerCase().replace(/\s+/g, '-');
 const enSec = new Map(built.flatMap((b) => b.enTitles.map((s, i) => [b.n + '|' + slug(s), `sec${i + 1}`])));
 const tres = buildTtp({ ROOT, OUT, shell, esc, log });
-const nres = buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle: SEC_BY_TITLE, enSec, log, ttpIds: tres.ids });
-fs.writeFileSync(path.join(OUT, 'search-index.js'), 'window.ETHICA_IDX=' + JSON.stringify(built.flatMap((b) => b.idx).concat(tres.idx)) + ';\n');
+const dres = buildTdie({ ROOT, OUT, shell, esc, log });
+const nres = buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle: SEC_BY_TITLE, enSec, log, ttpIds: tres.ids, tdieMap: dres.chapOf });
+fs.writeFileSync(path.join(OUT, 'search-index.js'), 'window.ETHICA_IDX=' + JSON.stringify(built.flatMap((b) => b.idx).concat(tres.idx, dres.idx)) + ';\n');
 for (const f of ['style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', '.nojekyll']) fs.copyFileSync(path.join(ROOT, 'tools', 'html-assets', f), path.join(OUT, f));
 
 for (const b of built) {
@@ -321,5 +326,6 @@ for (const b of built) {
 for (const l of log.filter((x) => x.startsWith('  '))) console.log(l);
 console.log(`링크 ${total}개 검사, 깨진 링크 ${broken}개`);
 console.log(`신학정치론 ${tres.stat.pages}개 페이지, 단락 ${tres.stat.paras}개, 링크 ${tres.stat.links}개 검사, 깨진 링크 ${tres.stat.broken}개`);
+console.log(`지성개선론 ${dres.stat.pages}개 페이지, 블록 ${dres.stat.blocks}개, 링크 ${dres.stat.links}개 검사, 깨진 링크 ${dres.stat.broken}개`);
 console.log(`노트 ${nres.pages}개 페이지, 링크 ${nres.links}개 검사, 깨진 링크 ${nres.broken}개`);
-if (broken || nres.broken || tres.stat.broken) process.exitCode = 1;
+if (broken || nres.broken || tres.stat.broken || dres.stat.broken) process.exitCode = 1;

@@ -19,11 +19,13 @@
 | `notes/` | 학습 가이드(읽기 순서, 핵심어, 부별 요약, 개념 도식·표 `diagrams.md`, 질문과 답 `qa.md`), 자가 점검 문제집(`quiz-part1.md` ~ `quiz-part5.md`), 용어집, 검토 노트, 의존 관계 지도 | 직접 작성 (`dependency-map.md`만 `tools/build-dependency-map.mjs`로 자동 생성) |
 | `gloss/part1.md` ~ `part5.md` | 정리·증명 해설(현대 한국어, 번역문 아래 접이식으로 HTML에 표시). 형식은 `ko/`와 같은 앵커. 작성 원칙은 `notes/gloss-guide.md`, 검사는 `node tools/check-gloss.mjs` | 직접 작성 |
 | `index.html` | 맨 위 폴더에서 바로 열 수 있게 `html/index.html`로 보내 주는 입구 (직접 작성, 고칠 일 없음) | 직접 작성 |
-| `html/` | 한국어 번역 + 해설 + 라틴어·영어 대조 보기, 항목별 의존 관계, 검색(`search-index.js`), 읽은 곳 표시, `html/notes/`에 용어집·검토 노트·문제집 등 `html/ttp/`에 『신학정치론』 번역 (`html/index.html`을 브라우저로 열기) | 자동 생성, 직접 수정 금지 |
+| `html/` | 한국어 번역 + 해설 + 라틴어·영어 대조 보기, 항목별 의존 관계, 검색(`search-index.js`), 읽은 곳 표시, `html/notes/`에 용어집·검토 노트·문제집 등 `html/ttp/`에 『신학정치론』 번역, `html/tdie/`에 『지성개선론』 번역 (`html/index.html`을 브라우저로 열기) | 자동 생성, 직접 수정 금지 |
 | `logic/part1.md` ~ | 증명·따름정리의 **논증 구조**(단계·기호·근거 열, 번역문 아래 접이식으로 HTML에 표시). 1~5부 전체(한 줄짜리 증명 제외) + 논증이 있는 주석 일부. 같은 앵커 ID, 표기법은 `notes/notation.md`, 검사는 `node tools/check-logic.mjs` | 직접 작성 |
 | `ttp/la/ch00.md` ~ `ch20.md`, `ttp/en/…` | 『신학정치론』 서문·1~20장의 라틴어(spinozaetnous.org, Gebhardt판 전사, CC BY-NC 2.0 FR)·영어(Elwes 역, PG #989~992). 원문은 `document/신학정치론/` | 자동 생성(`node tools/convert-ttp.mjs`), 직접 수정 금지 |
+| `tdie/la/tdie.md`, `tdie/en/tdie.md` | 『지성개선론』(Tractatus de Intellectus Emendatione) 110절과 저자 주 31개의 라틴어(spinozaetnous.org 전사, CC BY-NC 2.0 FR, 판본 미상)·영어(Elwes 역, PG #1016). 원문은 `document/이해의증진/` | 자동 생성(`node tools/convert-tdie.mjs`), 직접 수정 금지 |
+| `tdie/ko/tdie.md` | 『지성개선론』 한국어 번역(저본 라틴어). 번역이 한 줄이라도 있으면 변환기가 덮어쓰지 않음. 검사는 `node tools/check-tdie.mjs`. 번역어·대응표·검토 기록은 `notes/tdie-terms.md`, `notes/tdie-ethica-map.md`, `notes/review-tdie.md` | **여기에 번역** |
 | `ttp/ko/ch00.md` ~ `ch20.md` | 『신학정치론』 한국어 번역(저본 라틴어). 번역이 한 줄이라도 있으면 변환기가 덮어쓰지 않음. 검사는 `node tools/check-ttp.mjs`. 개요·대응표는 `notes/ttp-guide.md`, `notes/ttp-ethica-map.md` | **여기에 번역** |
-| `tools/build-html.mjs` | `ko/`·`la/`·`en/`·`gloss/`·`logic/`·`notes/` md → `html/` 생성 (`node tools/build-html.mjs`). 의존 관계·검색 색인도 여기서 만듭니다. 노트 변환은 `tools/build-notes-html.mjs`, 신학정치론 변환은 `tools/build-ttp-html.mjs`, 화면 자원(`app.js`, `style.css`)은 `tools/html-assets/` | 직접 작성 |
+| `tools/build-html.mjs` | `ko/`·`la/`·`en/`·`gloss/`·`logic/`·`notes/` md → `html/` 생성 (`node tools/build-html.mjs`). 의존 관계·검색 색인도 여기서 만듭니다. 노트 변환은 `tools/build-notes-html.mjs`, 신학정치론 변환은 `tools/build-ttp-html.mjs`, 지성개선론 변환은 `tools/build-tdie-html.mjs`, 화면 자원(`app.js`, `style.css`)은 `tools/html-assets/` | 직접 작성 |
 | `tools/build-dependency-map.mjs` | `ko/` 인용 링크 → `notes/dependency-map.md` | 직접 작성 |
 | `tools/check-links.mjs`, `tools/check-gloss.mjs`, `tools/check-logic.mjs` | md 내부 링크 검사, 해설 검사(ID·길이·금지어·링크·커버리지), 논증 층 검사(ID·단계 번호·단계 참조·번역문이 인용한 근거의 누락) | 직접 작성 |
 | `tools/convert.mjs`, `convert-la.mjs`, `convert-nl.mjs`, `lib-align.mjs` | 영어·라틴어·네덜란드어 원문 → md 변환과 판본 대조 | 직접 작성 |
@@ -60,6 +62,10 @@
    - 단락 구분과 앵커(`ttpNpM`)는 영어판을 따르고, 저자 주(`ttpnK`, `## 저자 주`)는 라틴어판 번호를 따릅니다. 영어판은 주 번호와 나눔이 달라 HTML에서는 영어 주를 따로 모아 보여 줍니다. 라틴어는 단락 대응이 없어 HTML 장 끝에 원문 전체를 둡니다.
    - 번역어는 에티카 용어집에 맞추되, 다른 말(통치권·최고 권력·자연권·섭리 등)은 `notes/ttp-terms.md`에 기록합니다. 번역어를 바꾸면 이 노트부터 고치세요. 에티카와의 연결은 `notes/ttp-guide.md`, `notes/ttp-ethica-map.md`, 번역 검토 기록은 `notes/review-ttp.md`에 있습니다(`notes/ttp-alignment.md`는 자동 생성).
    - 고친 뒤에는 `node tools/check-ttp.mjs`(앵커·주 링크·`[EN]`/`[LA]` 링크 검사)와 `node tools/check-links.mjs`, `node tools/build-html.mjs`를 실행합니다. HTML은 `html/ttp/`에 만들어집니다.
+6. 『지성개선론』도 에티카와 따로 `tdie/`에 둡니다. 번역은 `tdie/ko/tdie.md` 한 파일에서 고치고, 저본은 라틴어(`tdie/la/`), 참고는 영어(`tdie/en/`, Elwes 역)입니다. `tdie/en/`·`tdie/la/`는 자동 생성이므로 고치지 않습니다.
+   - 절은 `### TdIE §N`과 앵커 `tdieN`(§1~§110), 저자 주는 `tdienK`(본문에 나오는 순서, 1~31)입니다. 영어판의 번역자 주는 `tdienT1`입니다. 15개 장 제목(I~XV)은 라틴어 전사본의 제목을 따릅니다.
+   - 번역어는 `notes/tdie-terms.md`, 에티카와의 연결은 `notes/tdie-ethica-map.md`, 검토 기록은 `notes/review-tdie.md`에 있습니다. 번역어를 바꾸면 용어 노트부터 고치세요.
+   - 고친 뒤에는 `node tools/check-tdie.mjs`, `node tools/check-links.mjs`, `node tools/build-html.mjs`를 실행합니다. HTML은 `html/tdie/`에 장(I~XV)별로 만들어집니다.
 
 ## 원문의 한계 (Elwes 영역)
 
@@ -75,6 +81,7 @@ node tools/convert.mjs        # HTML → en/, ko/ 골격
 node tools/convert-la.mjs     # 라틴어 txt → la/, notes/alignment-la-en.md (convert.mjs를 먼저 실행)
 node tools/convert-nl.mjs     # 네덜란드어 HTML → nl/, notes/nl-*.md, notes/alignment-nl-en.md (convert.mjs를 먼저 실행)
 node tools/convert-ttp.mjs    # 신학정치론 영어·라틴어 원문 → ttp/en/, ttp/la/, notes/ttp-alignment.md (ttp/ko/는 번역이 있으면 덮어쓰지 않음)
+node tools/convert-tdie.mjs   # 지성개선론 영어·라틴어 원문 → tdie/en/, tdie/la/ (tdie/ko/는 번역이 있으면 덮어쓰지 않음)
 ```
 
 번역·해설·노트를 고친 뒤에는 아래 순서로 갱신하고 검사합니다.
@@ -86,6 +93,7 @@ node tools/check-links.mjs            # md 내부 링크 검사
 node tools/check-gloss.mjs            # 해설 검사
 node tools/check-logic.mjs            # 논증 구조 층 검사
 node tools/check-ttp.mjs              # 신학정치론 앵커·주·링크 검사
+node tools/check-tdie.mjs             # 지성개선론 앵커·주·링크·번역 진행 검사
 ```
 
 ### 네덜란드어판(nl/) 메모

@@ -8,10 +8,11 @@ const GROUPS = [
   ['자가 점검', [['quiz-part1', '1부 문제'], ['quiz-part2', '2부 문제'], ['quiz-part3', '3부 문제'], ['quiz-part4', '4부 문제'], ['quiz-part5', '5부 문제']]],
   ['번역 검토 노트', [['review-part1', '1부 검토 노트'], ['review-part2', '2부 검토 노트'], ['review-part3', '3부 검토 노트'], ['review-part4', '4부 검토 노트'], ['review-part5', '5부 검토 노트'], ['review-all', '1~5부 전체 검토']]],
   ['신학정치론', [['ttp-guide', '신학정치론으로 읽는 에티카'], ['ttp-ethica-map', '신학정치론 ↔ 에티카 대응표'], ['ttp-terms', '신학정치론 번역어 노트'], ['ttp-alignment', '영어·라틴어 단락 대조']]],
+  ['지성개선론', [['tdie-ethica-map', '지성개선론 ↔ 에티카 대응표'], ['tdie-terms', '지성개선론 번역어 노트']]],
   ['참고', [['dependency-map', '정리 의존 관계 지도']]],
 ];
 
-export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec, log, ttpIds }) {
+export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec, log, ttpIds, tdieMap }) {
   const dir = path.join(OUT, 'notes');
   fs.mkdirSync(dir, { recursive: true });
   const names = new Set(GROUPS.flatMap(([, g]) => g.map(([n]) => n)));
@@ -37,6 +38,14 @@ export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec
       stat.links++;
       if (!ttpIds?.get(n)?.has(id)) { stat.broken++; log.push(`  깨진 링크(notes/${cur}): ttp ch${m[1]}#${id}`); }
       return `../ttp/ch${m[1]}.html#${id}`;
+    }
+    m = u.match(/^\.\.\/tdie\/(?:ko|en|la)\/tdie\.md(?:#(.+))?$/);
+    if (m) {
+      if (!m[1]) return '../tdie/index.html';
+      const id = decodeURIComponent(m[1]);
+      stat.links++;
+      if (!tdieMap?.has(id)) { stat.broken++; log.push(`  깨진 링크(notes/${cur}): tdie#${id}`); return '../tdie/index.html'; }
+      return `../tdie/ch${String(tdieMap.get(id) + 1).padStart(2, '0')}.html#${id}`;
     }
     if (/^\.\.\/nl\//.test(u)) return null;
     m = u.match(/^([\w-]+)\.md(#.*)?$/);
