@@ -56,6 +56,10 @@
 2. 증명 속 상호 참조는 `ko/` 안의 링크(`[정리 7](#e1p7)`, 다른 부는 `[정리 7](part3.md#e3p7)`)로 답니다. 이 링크가 HTML의 "의존 관계"와 `notes/dependency-map.md`의 재료이므로, 링크를 고치면 `node tools/build-dependency-map.mjs`를 다시 실행하세요.
 3. `ko/`는 번역이 한 줄이라도 들어 있으면 변환 스크립트가 **덮어쓰지 않습니다**(골격 상태일 때만 갱신, `FORCE_KO=1`을 줘야만 강제 재생성). `gloss/`도 직접 작성하는 파일이므로 고친 뒤 `node tools/check-gloss.mjs`로 검사합니다.
 4. 문제집(`notes/quiz-partN.md`)의 답안은 `ko/`와 `gloss/`의 내용에 근거하므로, 번역이나 해설을 크게 고치면 해당 답안도 함께 확인하세요.
+5. 『신학정치론』은 에티카와 따로 `ttp/`에 둡니다(`ko/`·`gloss/`에는 넣지 않습니다). 번역은 `ttp/ko/chNN.md`(`ch00` = 서문)에서 고치고, 저본은 라틴어(`ttp/la/`), 참고는 영어(`ttp/en/`, Elwes 역)입니다. `ttp/en/`·`ttp/la/`는 자동 생성이므로 고치지 않습니다.
+   - 단락 구분과 앵커(`ttpNpM`)는 영어판을 따르고, 저자 주(`ttpnK`, `## 저자 주`)는 라틴어판 번호를 따릅니다. 영어판은 주 번호와 나눔이 달라 HTML에서는 영어 주를 따로 모아 보여 줍니다. 라틴어는 단락 대응이 없어 HTML 장 끝에 원문 전체를 둡니다.
+   - 번역어는 에티카 용어집에 맞추되, 다른 말(통치권·최고 권력·자연권·섭리 등)은 `notes/ttp-terms.md`에 기록합니다. 번역어를 바꾸면 이 노트부터 고치세요. 에티카와의 연결은 `notes/ttp-guide.md`, `notes/ttp-ethica-map.md`, 번역 검토 기록은 `notes/review-ttp.md`에 있습니다(`notes/ttp-alignment.md`는 자동 생성).
+   - 고친 뒤에는 `node tools/check-ttp.mjs`(앵커·주 링크·`[EN]`/`[LA]` 링크 검사)와 `node tools/check-links.mjs`, `node tools/build-html.mjs`를 실행합니다. HTML은 `html/ttp/`에 만들어집니다.
 
 ## 원문의 한계 (Elwes 영역)
 
@@ -70,6 +74,7 @@
 node tools/convert.mjs        # HTML → en/, ko/ 골격
 node tools/convert-la.mjs     # 라틴어 txt → la/, notes/alignment-la-en.md (convert.mjs를 먼저 실행)
 node tools/convert-nl.mjs     # 네덜란드어 HTML → nl/, notes/nl-*.md, notes/alignment-nl-en.md (convert.mjs를 먼저 실행)
+node tools/convert-ttp.mjs    # 신학정치론 영어·라틴어 원문 → ttp/en/, ttp/la/, notes/ttp-alignment.md (ttp/ko/는 번역이 있으면 덮어쓰지 않음)
 ```
 
 번역·해설·노트를 고친 뒤에는 아래 순서로 갱신하고 검사합니다.
@@ -80,6 +85,7 @@ node tools/build-html.mjs             # md → html/ (두 번 실행해도 결�
 node tools/check-links.mjs            # md 내부 링크 검사
 node tools/check-gloss.mjs            # 해설 검사
 node tools/check-logic.mjs            # 논증 구조 층 검사
+node tools/check-ttp.mjs              # 신학정치론 앵커·주·링크 검사
 ```
 
 ### 네덜란드어판(nl/) 메모
