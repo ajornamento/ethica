@@ -34,6 +34,23 @@ function parse(file) {
   return out;
 }
 
+// 논증 구조 층(logic/partN.md): `<a id="e1p8d"></a>**논증.**` 아래의 줄들을 ID별로 모은다.
+// parse()는 줄 앞 공백을 지우므로, 들여쓰기(2칸 = 1단계)를 보존하는 전용 파서를 쓴다.
+function parseLogic(file) {
+  const map = new Map();
+  let cur = null, m;
+  for (const raw of fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n')) {
+    if ((m = raw.match(/^<a id="([^"]+)"><\/a>\*\*논증\.\*\*\s*$/))) { cur = []; map.set(m[1], cur); continue; }
+    if (/^#{1,3} /.test(raw)) { cur = null; continue; }
+    if (!cur || !raw.trim() || /^<!--/.test(raw.trim())) continue;
+    const depth = Math.floor((raw.length - raw.trimStart().length) / 2);
+    cur.push({ depth, text: raw.trim() });
+  }
+  return map;
+}
+// 한 줄 끝의 근거 묶음(링크 또는 (1,2) 단계 참조)을 본문과 나눈다.
+const LG_EV = /((?:\s*(?:\[[^\]]+\]\([^)\s]+\)|\(\d+(?:\s*,\s*\d+)*\)))+)\s*$/;
+
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function inline(s, ctx) {
@@ -91,7 +108,7 @@ ${tocHtml ? '<button id="tocbtn" type="button">항목 ▾</button>' : ''}
 ${nav(prev, '←')}
 ${nav(next, '→')}
 <span class="sp"></span>
-${part ? '<label><input type="checkbox" id="t-en" checked> 영어</label>\n<label><input type="checkbox" id="t-la" checked> 라틴어</label>\n<label><input type="checkbox" id="t-gl" checked> 해설</label>\n<button id="gl-all" type="button">해설 모두 펼치기</button>\n<label><input type="checkbox" id="t-hr"> 읽은 것 숨기기</label>\n<span id="prog"></span>' : ''}
+${part ? '<label><input type="checkbox" id="t-en" checked> 영어</label>\n<label><input type="checkbox" id="t-la" checked> 라틴어</label>\n<label><input type="checkbox" id="t-lg" checked> 논증</label>\n<label><input type="checkbox" id="t-gl" checked> 해설</label>\n<button id="gl-all" type="button">논증·해설 모두 펼치기</button>\n<label><input type="checkbox" id="t-hr"> 읽은 것 숨기기</label>\n<span id="prog"></span>' : ''}
 <span class="fz"><button id="fz-m" type="button" title="글자 작게" aria-label="글자 작게">가−</button><button id="fz-r" type="button" title="기본 크기로" aria-label="글자 크기 기본으로">100%</button><button id="fz-p" type="button" title="글자 크게" aria-label="글자 크게">가+</button></span>
 <button id="b-copy" type="button" title="이 페이지의 주소를 복사합니다" hidden>주소 복사</button>
 <button id="b-install" type="button" title="폰이나 PC의 홈 화면에 앱처럼 추가합니다" hidden>홈 화면에 추가</button>
@@ -173,7 +190,25 @@ function buildPart(n, log) {
     const body = g.paras.map((p) => `<p>${inline(p, ctx)}</p>`).join('');
     return koHtml.replace(/<\/div>$/, () => `<details class="gloss"><summary>해설</summary>${body}</details></div>`);
   };
+  // 논증 구조(logic/partN.md): 번역문 바로 아래, 해설 앞에 접이식으로 붙인다. 파일이 없으면 건너뛴다.
+  const lgFile = path.join(ROOT, 'logic', `part${n}.md`);
+  const lgMap = fs.existsSync(lgFile) ? parseLogic(lgFile) : new Map();
+  const withLogic = (koHtml, id) => {
+    const steps = lgMap.get(id);
+    if (!steps || !steps.length) return koHtml;
+    const rows = steps.map(({ depth, text }) => {
+      const em = LG_EV.exec(text);
+      const main = em ? text.slice(0, em.index).trimEnd() : text;
+      const ev = em ? em[1].trim() : '';
+      const cls = /^∴/.test(main) ? ' cn' : /^가정/.test(main) ? ' as' : '';
+      return `<div class="st${cls}" style="--d:${depth}"><span class="tx">${inline(main, ctx)}</span>${ev ? `<span class="ev">${inline(ev, ctx)}</span>` : ''}</div>`;
+    }).join('');
+    const legend = '<p class="lgd">∴ 그러므로 · ∵ 왜냐하면 · ⇒ 따라 나옴 · ⊥ 부조리 · [ ] 근거 · ( ) 앞 단계 — <a href="notes/notation.html">표기법</a></p>';
+    return koHtml.replace(/<\/div>$/, () => `<details class="logic"><summary>논증 구조</summary>${legend}<div class="steps">${rows}</div></details></div>`);
+  };
   const stat = {
+    logic: [...lgMap.keys()].filter((k) => koMap.has(k)).length,
+    logicOrphan: [...lgMap.keys()].filter((k) => !koMap.has(k)),
     gloss: [...glMap.keys()].filter((k) => koMap.has(k) || /^sec\d+-intro$/.test(k)).length,
     glossOrphan: [...glMap.keys()].filter((k) => !koMap.has(k) && !/^sec\d+-intro$/.test(k)),
     blocks: koMap.size,
@@ -211,7 +246,7 @@ function buildPart(n, log) {
       for (const b of item.blocks) {
         const hl = item.blocks[0].label.replace(/\.$/, '');
         idx.push([n, b.id, `${n}부 ${b === item.blocks[0] ? hl : hl + ' ' + b.label.replace(/\.$/, '')}`, plain(b), glText(b.id)]);
-        let kh = withGloss(col('ko', b, ko, ctx), b.id);
+        let kh = withGloss(withLogic(col('ko', b, ko, ctx), b.id), b.id);
         if (b === item.blocks[0]) { const d = depsHtml(`${n}|${b.id}`); if (d) kh = kh.replace(/<\/div>$/, () => `${d}</div>`); }
         html.push(`<div class="blk" id="${b.id}">${kh}<div class="side">${col('en', enMap.get(b.id), en, ctx)}${col('la', laMap.get(b.id), la, ctx)}</div></div>`);
       }
@@ -274,7 +309,8 @@ for (const f of ['style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon-1
 
 for (const b of built) {
   const s = b.stat;
-  console.log(`부 ${b.n}: 블록 ${s.blocks}, 라틴어 없음 ${s.noLa}, 영어 없음 ${s.noEn}, 영어에만 ${s.enOnly}, 라틴어에만 ${s.laOnly}, 해설 ${s.gloss}`);
+  console.log(`부 ${b.n}: 블록 ${s.blocks}, 라틴어 없음 ${s.noLa}, 영어 없음 ${s.noEn}, 영어에만 ${s.enOnly}, 라틴어에만 ${s.laOnly}, 해설 ${s.gloss}, 논증 ${s.logic}`);
+  if (s.logicOrphan.length) log.push(`  ! 부 ${b.n} 논증에 ko에 없는 ID: ${s.logicOrphan.join(', ')}`);
   if (s.glossOrphan.length) log.push(`  ! 부 ${b.n} 해설에 ko에 없는 ID: ${s.glossOrphan.join(', ')}`);
 }
 for (const l of log.filter((x) => x.startsWith('  '))) console.log(l);

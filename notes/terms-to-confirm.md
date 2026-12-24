@@ -76,7 +76,7 @@
 | ira / vindicta / crudelitas / clementia | 분노 / 복수 / 잔혹 / 관용 |  | **확정: 추천대로** |
 | aemulatio / ambitio / humanitas / modestia | 경쟁심 / 야망 / 인간애 / 겸양 |  | **확정: 추천대로** |
 | veneratio / horror / devotio / irrisio / dedignatio | 경외 / 공포 / 헌신 / 조소 / 멸시 |  | **확정: 추천대로** |
-| audacia / pusillanimitas | 대담함 / 비겁 |  | **확정: 추천대로** |
+| audacia / pusillanimitas | 대담함 / 소심 |  | **확정: 추천대로** (비겁→소심으로 변경, 정의 전수 점검 때) |
 | luxuria / ebrietas / avaritia / libido | 방탕 / 주정 / 탐욕 / 색욕 |  | **확정: 추천대로** |
 
 ## E. 4부

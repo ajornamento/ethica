@@ -97,7 +97,7 @@
 | spes / metus / securitas / desperatio | 희망 / 두려움 / 안심 / 절망 | |
 | gaudium / conscientiae morsus | 환희 / 양심의 가책 | |
 | timor / verecundia / consternatio | 겁 / 수줍음 / 경악 | |
-| audacia / pusillanimitas / intrepidus | 대담함 / 비겁 / 겁 없는 사람 | |
+| audacia / pusillanimitas / intrepidus | 대담함 / 소심 / 겁 없는 사람 | |
 | ira / vindicta / crudelitas / clementia | 분노 / 복수 / 잔혹 / 관용 | |
 | gratia (gratitudo) / benevolentia | 감사 / 선의 | |
 | aemulatio / ambitio / humanitas / modestia | 경쟁심 / 야망 / 인간애 / 겸양 | |

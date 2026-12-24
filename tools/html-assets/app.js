@@ -1,28 +1,31 @@
 /* 자동 복사: tools/html-assets/app.js → html/app.js. html/ 쪽을 직접 고치지 마세요. */
 (function () {
   var KEY = 'ethica-view';
-  var st = { la: true, en: true, gl: true };
-  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { st.la = s.la !== false; st.en = s.en !== false; st.gl = s.gl !== false; } } catch (e) {}
+  var st = { la: true, en: true, gl: true, lg: true };
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s) { st.la = s.la !== false; st.en = s.en !== false; st.gl = s.gl !== false; st.lg = s.lg !== false; } } catch (e) {}
   var body = document.body;
-  var cla = document.getElementById('t-la'), cen = document.getElementById('t-en'), cgl = document.getElementById('t-gl');
+  var cla = document.getElementById('t-la'), cen = document.getElementById('t-en'), cgl = document.getElementById('t-gl'), clg = document.getElementById('t-lg');
   var gall = document.getElementById('gl-all'), opened = false;
 
   function apply() {
     body.classList.toggle('no-la', !st.la);
     body.classList.toggle('no-en', !st.en);
     body.classList.toggle('no-gl', !st.gl);
+    body.classList.toggle('no-lg', !st.lg);
     if (cla) cla.checked = !!st.la;
     if (cen) cen.checked = !!st.en;
     if (cgl) cgl.checked = !!st.gl;
+    if (clg) clg.checked = !!st.lg;
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
   }
   if (cla) cla.addEventListener('change', function () { st.la = cla.checked; apply(); });
   if (cen) cen.addEventListener('change', function () { st.en = cen.checked; apply(); });
   if (cgl) cgl.addEventListener('change', function () { st.gl = cgl.checked; apply(); });
+  if (clg) clg.addEventListener('change', function () { st.lg = clg.checked; apply(); });
   if (gall) gall.addEventListener('click', function () {
     opened = !opened;
-    document.querySelectorAll('details.gloss').forEach(function (d) { d.open = opened; });
-    gall.textContent = opened ? '해설 모두 접기' : '해설 모두 펼치기';
+    document.querySelectorAll('details.gloss, details.logic').forEach(function (d) { d.open = opened; });
+    gall.textContent = opened ? '논증·해설 모두 접기' : '논증·해설 모두 펼치기';
   });
   // 이동한 블록(#id)에 해설이 있으면 그 블록의 해설을 펼치지는 않는다(접힌 채 유지).
   apply();
