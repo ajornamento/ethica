@@ -73,6 +73,7 @@ function shell({ title, part, prev, next, body, tocHtml, base = '' }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<script>try{var z=parseFloat(localStorage.getItem('ethica-fz'));if(z>=0.8&&z<=2.5)document.documentElement.style.setProperty('--zoom',z)}catch(e){}</script>
 <meta name="theme-color" content="#7a3b1e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -90,7 +91,8 @@ ${tocHtml ? '<button id="tocbtn" type="button">항목 ▾</button>' : ''}
 ${nav(prev, '←')}
 ${nav(next, '→')}
 <span class="sp"></span>
-${part ? '<label><input type="checkbox" id="t-la" checked> 라틴어</label>\n<label><input type="checkbox" id="t-en" checked> 영어</label>\n<label><input type="checkbox" id="t-gl" checked> 해설</label>\n<button id="gl-all" type="button">해설 모두 펼치기</button>\n<label><input type="checkbox" id="t-hr"> 읽은 것 숨기기</label>\n<span id="prog"></span>' : ''}
+${part ? '<label><input type="checkbox" id="t-en" checked> 영어</label>\n<label><input type="checkbox" id="t-la" checked> 라틴어</label>\n<label><input type="checkbox" id="t-gl" checked> 해설</label>\n<button id="gl-all" type="button">해설 모두 펼치기</button>\n<label><input type="checkbox" id="t-hr"> 읽은 것 숨기기</label>\n<span id="prog"></span>' : ''}
+<span class="fz"><button id="fz-m" type="button" title="글자 작게" aria-label="글자 작게">가−</button><button id="fz-r" type="button" title="기본 크기로" aria-label="글자 크기 기본으로">100%</button><button id="fz-p" type="button" title="글자 크게" aria-label="글자 크게">가+</button></span>
 <button id="b-copy" type="button" title="이 페이지의 주소를 복사합니다" hidden>주소 복사</button>
 <button id="b-install" type="button" title="폰이나 PC의 홈 화면에 앱처럼 추가합니다" hidden>홈 화면에 추가</button>
 <input type="text" id="q" placeholder="검색 (본문·해설)" autocomplete="off">
@@ -201,7 +203,7 @@ function buildPart(n, log) {
     if (introLen) {
       const mk = (cls, d) => `<div class="${cls}">${(d?.intro ?? []).map((p) => `<p>${inline(p, ctx)}</p>`).join('') || '<p>—</p>'}</div>`;
       idx.push([n, `${sid}-intro`, `${n}부 ${sec.title}`, sec.intro.join(' ').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*+/g, ''), glText(`${sid}-intro`)]);
-      html.push(`<div class="blk intro" id="${sid}-intro">${withGloss(mk('ko', sec), `${sid}-intro`)}<div class="side">${mk('la', lsec)}${mk('en', esec)}</div></div>`);
+      html.push(`<div class="blk intro" id="${sid}-intro">${withGloss(mk('ko', sec), `${sid}-intro`)}<div class="side">${mk('en', esec)}${mk('la', lsec)}</div></div>`);
     }
     for (const item of sec.items) {
       if (item.heading) html.push(`<h3 class="item">${esc(item.heading)}</h3>`);
@@ -211,7 +213,7 @@ function buildPart(n, log) {
         idx.push([n, b.id, `${n}부 ${b === item.blocks[0] ? hl : hl + ' ' + b.label.replace(/\.$/, '')}`, plain(b), glText(b.id)]);
         let kh = withGloss(col('ko', b, ko, ctx), b.id);
         if (b === item.blocks[0]) { const d = depsHtml(`${n}|${b.id}`); if (d) kh = kh.replace(/<\/div>$/, () => `${d}</div>`); }
-        html.push(`<div class="blk" id="${b.id}">${kh}<div class="side">${col('la', laMap.get(b.id), la, ctx)}${col('en', enMap.get(b.id), en, ctx)}</div></div>`);
+        html.push(`<div class="blk" id="${b.id}">${kh}<div class="side">${col('en', enMap.get(b.id), en, ctx)}${col('la', laMap.get(b.id), la, ctx)}</div></div>`);
       }
     }
     toc.push('</div>');

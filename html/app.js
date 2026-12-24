@@ -154,6 +154,23 @@
   var rr = document.getElementById('rd-reset');
   if (rr) rr.addEventListener('click', function () { if (confirm('읽음 표시를 모두 지울까요?')) { rset = {}; saveRead(); showProg(); } });
 
+  // ---- 글자 크기 조절: localStorage 'ethica-fz' = 배율(1 = 기본). head의 짧은 스크립트가 깜박임 없이 먼저 적용한다.
+  var FZ = [0.85, 1, 1.15, 1.3, 1.5, 1.75, 2, 2.4], fzv = 1;
+  try { var fz0 = parseFloat(localStorage.getItem('ethica-fz')); if (fz0 >= 0.8 && fz0 <= 2.5) fzv = fz0; } catch (e) {}
+  function fzIndex() { var bi = 0; FZ.forEach(function (v, i) { if (Math.abs(v - fzv) < Math.abs(FZ[bi] - fzv)) bi = i; }); return bi; }
+  function fzApply() {
+    document.documentElement.style.setProperty('--zoom', fzv);
+    body.classList.toggle('fz-big', fzv >= 1.5);
+    var r = document.getElementById('fz-r'); if (r) r.textContent = Math.round(fzv * 100) + '%';
+    try { localStorage.setItem('ethica-fz', String(fzv)); } catch (e) {}
+  }
+  function fzStep(d) { fzv = FZ[Math.max(0, Math.min(FZ.length - 1, fzIndex() + d))]; fzApply(); }
+  var fzm = document.getElementById('fz-m'), fzp = document.getElementById('fz-p'), fzr = document.getElementById('fz-r');
+  if (fzm) fzm.addEventListener('click', function () { fzStep(-1); });
+  if (fzp) fzp.addEventListener('click', function () { fzStep(1); });
+  if (fzr) fzr.addEventListener('click', function () { fzv = 1; fzApply(); });
+  fzApply();
+
   // ---- 카카오톡 인앱 브라우저 → 기본 브라우저, 주소 복사, 홈 화면에 추가(PWA)
   var ua = navigator.userAgent || '', web = location.protocol === 'http:' || location.protocol === 'https:';
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
