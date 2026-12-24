@@ -20,7 +20,7 @@
 | `gloss/part1.md` ~ `part5.md` | 정리·증명 해설(현대 한국어, 번역문 아래 접이식으로 HTML에 표시). 형식은 `ko/`와 같은 앵커. 작성 원칙은 `notes/gloss-guide.md`, 검사는 `node tools/check-gloss.mjs` | 직접 작성 |
 | `index.html` | 맨 위 폴더에서 바로 열 수 있게 `html/index.html`로 보내 주는 입구 (직접 작성, 고칠 일 없음) | 직접 작성 |
 | `html/` | 한국어 번역 + 해설 + 라틴어·영어 대조 보기, 항목별 의존 관계, 검색(`search-index.js`), 읽은 곳 표시, `html/notes/`에 용어집·검토 노트·문제집 등 (`html/index.html`을 브라우저로 열기) | 자동 생성, 직접 수정 금지 |
-| `logic/part1.md` ~ | 증명·따름정리의 **논증 구조**(단계·기호·근거 열, 번역문 아래 접이식으로 HTML에 표시). 지금은 1부 전체. 같은 앵커 ID, 표기법은 `notes/notation.md`, 검사는 `node tools/check-logic.mjs` | 직접 작성 |
+| `logic/part1.md` ~ | 증명·따름정리의 **논증 구조**(단계·기호·근거 열, 번역문 아래 접이식으로 HTML에 표시). 1~5부 전체(한 줄짜리 증명·주석 제외). 같은 앵커 ID, 표기법은 `notes/notation.md`, 검사는 `node tools/check-logic.mjs` | 직접 작성 |
 | `tools/build-html.mjs` | `ko/`·`la/`·`en/`·`gloss/`·`logic/`·`notes/` md → `html/` 생성 (`node tools/build-html.mjs`). 의존 관계·검색 색인도 여기서 만듭니다. 노트 변환은 `tools/build-notes-html.mjs`, 화면 자원(`app.js`, `style.css`)은 `tools/html-assets/` | 직접 작성 |
 | `tools/build-dependency-map.mjs` | `ko/` 인용 링크 → `notes/dependency-map.md` | 직접 작성 |
 | `tools/check-links.mjs`, `tools/check-gloss.mjs`, `tools/check-logic.mjs` | md 내부 링크 검사, 해설 검사(ID·길이·금지어·링크·커버리지), 논증 층 검사(ID·단계 번호·단계 참조·번역문이 인용한 근거의 누락) | 직접 작성 |
