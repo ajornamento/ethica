@@ -166,3 +166,7 @@ details.deps a { white-space: nowrap; }
   details.deps:not([open]) { display: none; }
 }
 [hidden] { display: none !important; }
+
+/* 신학정치론: 장 끝의 라틴어 원문 전체 */
+.lall { margin-top: 2rem; font-size: .95em; line-height: 1.7; color: var(--la); }
+.lall p { margin: 0 0 .8em; }
