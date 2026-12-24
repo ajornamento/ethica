@@ -268,7 +268,7 @@ const slug = (s) => s.toLowerCase().replace(/\s+/g, '-');
 const enSec = new Map(built.flatMap((b) => b.enTitles.map((s, i) => [b.n + '|' + slug(s), `sec${i + 1}`])));
 const nres = buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle: SEC_BY_TITLE, enSec, log });
 fs.writeFileSync(path.join(OUT, 'search-index.js'), 'window.ETHICA_IDX=' + JSON.stringify(built.flatMap((b) => b.idx)) + ';\n');
-for (const f of ['style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']) fs.copyFileSync(path.join(ROOT, 'tools', 'html-assets', f), path.join(OUT, f));
+for (const f of ['style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', '.nojekyll']) fs.copyFileSync(path.join(ROOT, 'tools', 'html-assets', f), path.join(OUT, f));
 
 for (const b of built) {
   const s = b.stat;

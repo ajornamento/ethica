@@ -99,6 +99,8 @@ node tools/check-gloss.mjs            # 해설 검사
 
 ### 웹에 올려 폰·PC에서 쓰기
 
+공개 주소: https://ajornamento.github.io/ethica/ (GitHub Pages가 `gh-pages` 브랜치의 루트를 서비스합니다). 내용을 고친 뒤에는 `node tools/build-html.mjs`로 `html/`을 새로 만들고 커밋한 다음 `node tools/publish-pages.mjs`를 실행하면 `html/`만 `gh-pages`로 올라갑니다.
+
 `html/` 폴더를 https 주소의 정적 호스팅(GitHub Pages, Netlify 등)에 그대로 올리면 다음이 동작합니다. 파일을 직접 열거나(`file://`) 서버 주소가 http일 때는 아래 기능이 꺼지거나 일부만 동작합니다.
 
 - **홈 화면에 추가:** 헤더의 "홈 화면에 추가" 버튼. 안드로이드 Chrome과 PC의 Chrome·Edge는 설치 창이 바로 뜨고, 아이폰 Safari와 그 밖의 환경은 방법을 안내하는 창이 뜹니다. `manifest.webmanifest`, 아이콘, `sw.js`(한 번 열어 본 페이지를 오프라인에서도 열리게 하는 캐시)가 이를 받칩니다. 아이콘 디자인을 바꾸려면 `node tools/make-icons.mjs`를 실행하세요.
