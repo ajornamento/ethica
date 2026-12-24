@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에티카 — 한국어 번역 대조본</title>
+<meta name="theme-color" content="#7a3b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="에티카">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-part="0" data-base="">
+<header class="bar">
+<a href="index.html">목차</a>
+<a href="notes/index.html">노트</a>
+
+
+
+<span class="sp"></span>
+
+<button id="b-copy" type="button" title="이 페이지의 주소를 복사합니다" hidden>주소 복사</button>
+<button id="b-install" type="button" title="폰이나 PC의 홈 화면에 앱처럼 추가합니다" hidden>홈 화면에 추가</button>
+<input type="text" id="q" placeholder="검색 (본문·해설)" autocomplete="off">
+<input type="text" id="jump" placeholder="바로가기: 3.7, e4app9  ( / )" autocomplete="off">
+</header>
+<div id="qres" hidden></div>
+
+<main>
+<div class="index">
+<h1>에티카 — 한국어 번역 대조본</h1>
+<p class="note">한국어 번역(저본: 라틴어)을 중심에 두고, 같은 블록의 라틴어 원문과 영어(Elwes) 번역을 옆에 보여 줍니다. 위쪽 막대에서 라틴어·영어를 켜고 끌 수 있습니다. <code>/</code> 키를 누르고 <code>3.7</code>(3부 정리 7), <code>e4app9</code>(4부 부록 9) 같은 번호를 입력하면 바로 이동합니다.</p>
+<ul>
+<li><a href="part1.html">제1부 — 신에 관하여</a> <small>블록 121개</small> <small class="prog" data-part="1" data-total="122"></small><br><small><a href="part1.html#sec1">정의</a> · <a href="part1.html#sec2">공리</a> · <a href="part1.html#sec3">정리</a> · <a href="part1.html#sec4">부록</a></small></li>
+<li><a href="part2.html">제2부 — 정신의 본성과 기원에 관하여</a> <small>블록 188개</small> <small class="prog" data-part="2" data-total="189"></small><br><small><a href="part2.html#sec1">서문</a> · <a href="part2.html#sec2">정의</a> · <a href="part2.html#sec3">공리</a> · <a href="part2.html#sec4">정리</a> · <a href="part2.html#sec5">요청</a> · <a href="part2.html#sec6">정리 (이어서)</a></small></li>
+<li><a href="part3.html">제3부 — 정동의 기원과 본성에 관하여</a> <small>블록 257개</small> <small class="prog" data-part="3" data-total="258"></small><br><small><a href="part3.html#sec1">서문</a> · <a href="part3.html#sec2">정의</a> · <a href="part3.html#sec3">요청</a> · <a href="part3.html#sec4">정리</a> · <a href="part3.html#sec5">정동의 정의</a> · <a href="part3.html#sec6">정동의 일반적 정의</a></small></li>
+<li><a href="part4.html">제4부 — 인간의 예속, 곧 정동의 힘에 관하여</a> <small>블록 246개</small> <small class="prog" data-part="4" data-total="248"></small><br><small><a href="part4.html#sec1">서문</a> · <a href="part4.html#sec2">정의</a> · <a href="part4.html#sec3">공리</a> · <a href="part4.html#sec4">정리</a> · <a href="part4.html#sec5">부록</a></small></li>
+<li><a href="part5.html">제5부 — 지성의 역량, 곧 인간의 자유에 관하여</a> <small>블록 112개</small> <small class="prog" data-part="5" data-total="113"></small><br><small><a href="part5.html#sec1">서문</a> · <a href="part5.html#sec2">공리</a> · <a href="part5.html#sec3">정리</a></small></li>
+</ul>
+<p class="note">읽은 곳 표시는 각 부 페이지에서 블록 오른쪽 위의 ○를 눌러 합니다(이 브라우저에만 저장). <button id="rd-reset" type="button">읽음 표시 모두 지우기</button></p>
+<p class="note">용어집·검토 노트·읽기 가이드는 <a href="notes/index.html">노트</a>에 있습니다.</p>
+<p class="note" id="appnote" hidden>이 사이트를 폰이나 PC의 홈 화면에 앱처럼 추가해 두고 열 수 있습니다. <button id="b-install2" type="button">홈 화면에 추가</button> <button id="b-copy2" type="button">주소 복사</button> 한 번 열어 본 페이지는 인터넷이 없어도 열립니다.</p>
+<p class="note">이 폴더(<code>html/</code>)는 <code>node tools/build-html.mjs</code>로 만든 생성물입니다. 직접 고치지 말고 <code>ko/</code>의 md를 고친 뒤 다시 생성하세요.</p>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
