@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질문과 답 · 에티카</title>
+<script>try{var z=parseFloat(localStorage.getItem('ethica-fz'));if(z>=0.8&&z<=2.5)document.documentElement.style.setProperty('--zoom',z)}catch(e){}</script>
+<meta name="theme-color" content="#7a3b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="에티카">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-part="0" data-base="../">
+<header class="bar">
+<a href="../index.html">목차</a>
+<a href="../notes/index.html">노트</a>
+
+
+
+<span class="sp"></span>
+
+<span class="fz"><button id="fz-m" type="button" title="글자 작게" aria-label="글자 작게">가−</button><button id="fz-r" type="button" title="기본 크기로" aria-label="글자 크기 기본으로">100%</button><button id="fz-p" type="button" title="글자 크게" aria-label="글자 크게">가+</button></span>
+<button id="b-copy" type="button" title="이 페이지의 주소를 복사합니다" hidden>주소 복사</button>
+<button id="b-install" type="button" title="폰이나 PC의 홈 화면에 앱처럼 추가합니다" hidden>홈 화면에 추가</button>
+<input type="text" id="q" placeholder="검색 (본문·해설)" autocomplete="off">
+<input type="text" id="jump" placeholder="바로가기: 3.7, e4app9  ( / )" autocomplete="off">
+</header>
+<div id="qres" hidden></div>
+
+<main>
+<div class="doc"><p class="note"><a href="index.html">← 노트 목록</a></p><h1>질문과 답</h1>
+<p>읽다가 생긴 질문과 그 답을 모아 가는 노트입니다. 새 질문은 맨 아래에 이어서 추가합니다.</p>
+<ul><li>각 항목은 접을 수 있는 칸입니다. 질문 줄을 누르면 답이 펼쳐집니다. 쓸 때는 <code>:::details Q. 질문</code> 줄로 시작해 <code>:::</code> 줄로 닫고, 그 사이에 답을 씁니다(퀴즈의 모범 답안과 같은 형식). 근거가 되는 정리는 <code>../ko/partN.md#id</code> 링크로 답니다.</li><li>답은 이 책의 번역(<code>ko/</code>)과 해설(<code>gloss/</code>)에 근거를 두고, 책 밖의 역사적 사실은 확실한 것만 쓰며 불확실하면 그렇다고 밝힙니다.</li><li>항목마다 맨 끝에 <code>추가: 날짜</code>를 적습니다.</li></ul>
+<details class="qa"><summary>Q. 책 제목이 에티카인 이유는?</summary><p>『에티카』는 라틴어 <i>Ethica</i>를 그대로 읽은 이름입니다. 그리스어 <i>ēthika</i>(성품과 습관에 관한 것들)에서 왔고, 아리스토텔레스의 『니코마코스 윤리학』으로 대표되는 "사람이 어떻게 잘 살 것인가"를 다루는 학문의 이름입니다. 우리말로는 보통 "윤리학"이라 옮깁니다. 이 작업 공간에서는 책 제목은 음역해 "에티카"로, 학문 이름은 "윤리학"으로 구분해 씁니다.</p>
+<p><b>이 책에서의 뜻</b></p>
+<ul><li>스피노자의 『에티카』는 "무엇을 해야 하고 하지 말아야 하는가"를 정한 규범집이 아닙니다. 1부에서 신, 곧 자연이 무엇인지 말하고, 2부에서 정신과 인식을, 3부에서 정동의 원인을 다룬 뒤에야 4~5부에서 사람이 어떻게 사는 것이 좋은지로 넘어갑니다. 윤리를 말하기 위해 먼저 형이상학과 심리학을 깔아 두는 구성입니다.</li><li>이 책에서 윤리는 "정동에 휘둘려 사는 예속"(4부)에서 "이해를 통해 자유로워지는 길"(5부)로 가는 일입니다. 선과 악은 도덕 법칙이 아니라 "우리 역량을 늘리느냐 줄이느냐"로 다시 정의됩니다(<a href="../part4.html#e4d1">4부 정의 1</a>, <a href="../part4.html#e4d2">정의 2</a>, <a href="../part4.html#e4d8">정의 8</a>의 "덕 = 역량"). <a href="../part5.html#e5p42">5부 정리 42</a>는 지복이 덕의 보상이 아니라 덕 자체라고 합니다.</li><li>그래서 제목의 "윤리학"은 훈계가 아니라 "잘 사는 법을 증명으로 보이는 학문"에 가깝습니다. 완전한 제목은 <i>Ethica, ordine geometrico demonstrata</i>, 곧 "기하학적 질서로 증명된 윤리학"입니다.</li></ul>
+<p><b>덧붙임</b></p>
+<ul><li>이 책은 스피노자가 죽은 뒤인 1677년에 유고집으로 나왔습니다.</li><li>제목의 뜻을 가장 잘 보여 주는 대목은 <a href="../part4.html#sec1">4부 서문</a>(선악과 완전성을 다시 정의함)과 5부 끝의 <a href="../part5.html#e5p42">정리 42</a>와 그 주석입니다. 함께 읽으면 좋습니다.</li></ul>
+<p>추가: 2026-12-24</p></details><p class="note"><a href="index.html">← 노트 목록</a></p></div>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
 | `la/part1.md` ~ `part5.md` | 라틴어 원문 (`document/라틴어/에티카N.txt`에서 자동 변환) | 자동 생성, 직접 수정 금지 |
 | `nl/part1.md` ~ `part5.md` | 네덜란드어판 (Nico van Suchtelen 역, `document/pg15497-h/`에서 자동 변환) | 자동 생성, 직접 수정 금지 |
 | `ko/part1.md` ~ `part5.md` | 한국어 번역 (1~5부 번역 및 2차 검토 완료; 저본은 라틴어. 검토 기록은 `notes/review-all.md`) | **여기에 번역** |
-| `notes/` | 학습 가이드(읽기 순서, 핵심어, 부별 요약, 개념 도식·표 `diagrams.md`), 자가 점검 문제집(`quiz-part1.md` ~ `quiz-part5.md`), 용어집, 검토 노트, 의존 관계 지도 | 직접 작성 (`dependency-map.md`만 `tools/build-dependency-map.mjs`로 자동 생성) |
+| `notes/` | 학습 가이드(읽기 순서, 핵심어, 부별 요약, 개념 도식·표 `diagrams.md`, 질문과 답 `qa.md`), 자가 점검 문제집(`quiz-part1.md` ~ `quiz-part5.md`), 용어집, 검토 노트, 의존 관계 지도 | 직접 작성 (`dependency-map.md`만 `tools/build-dependency-map.mjs`로 자동 생성) |
 | `gloss/part1.md` ~ `part5.md` | 정리·증명 해설(현대 한국어, 번역문 아래 접이식으로 HTML에 표시). 형식은 `ko/`와 같은 앵커. 작성 원칙은 `notes/gloss-guide.md`, 검사는 `node tools/check-gloss.mjs` | 직접 작성 |
 | `index.html` | 맨 위 폴더에서 바로 열 수 있게 `html/index.html`로 보내 주는 입구 (직접 작성, 고칠 일 없음) | 직접 작성 |
 | `html/` | 한국어 번역 + 해설 + 라틴어·영어 대조 보기, 항목별 의존 관계, 검색(`search-index.js`), 읽은 곳 표시, `html/notes/`에 용어집·검토 노트·문제집 등 (`html/index.html`을 브라우저로 열기) | 자동 생성, 직접 수정 금지 |
