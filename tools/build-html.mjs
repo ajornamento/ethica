@@ -12,6 +12,9 @@ const OUT = path.join(ROOT, 'html');
 const PARTS = [1, 2, 3, 4, 5];
 // 한글 헤딩 앵커(예: part1.md#부록) → 구역 id(secN)
 const SEC_BY_TITLE = new Map();
+// 서문·부록을 대응 단락으로 나누는 표(키: '부|## 제목')
+const INTRO_ALIGN = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'intro-align.json'), 'utf8'));
+delete INTRO_ALIGN._설명;
 
 function parse(file) {
   const lines = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n').split('\n');
@@ -242,7 +245,33 @@ function buildPart(n, log) {
     if (introLen) {
       const mk = (cls, d) => `<div class="${cls}">${(d?.intro ?? []).map((p) => `<p>${inline(p, ctx)}</p>`).join('') || '<p>—</p>'}</div>`;
       idx.push([n, `${sid}-intro`, `${n}부 ${sec.title}`, sec.intro.join(' ').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1').replace(/\*+/g, ''), glText(`${sid}-intro`)]);
-      html.push(`<div class="blk intro" id="${sid}-intro">${withGloss(mk('ko', sec), `${sid}-intro`)}<div class="side">${mk('en', esec)}${mk('la', lsec)}</div></div>`);
+      const rows = INTRO_ALIGN[`${n}|${sec.title}`];
+      if (!rows) {
+        html.push(`<div class="blk intro" id="${sid}-intro">${withGloss(mk('ko', sec), `${sid}-intro`)}<div class="side">${mk('en', esec)}${mk('la', lsec)}</div></div>`);
+      } else {
+        // 도입부를 대응 단락으로 나눈다(tools/intro-align.json). 첫 행은 기존 id(secN-intro)를 유지하고, 해설은 마지막 행에 붙인다.
+        const cut = (d, k, what) => {
+          const text = (d?.intro ?? []).join('\n\n');
+          let cur = 0;
+          const starts = rows.map((r, ri) => {
+            if (ri === 0) { const p = text.indexOf(r[k]); if (p < 0 || p > 40) throw new Error(`intro-align ${n}|${sec.title} 행 1 ${what} 시작 문구 불일치: ${r[k]}`); return 0; }
+            const p = text.indexOf(r[k], cur);
+            if (p < 0) throw new Error(`intro-align ${n}|${sec.title} 행 ${ri + 1} ${what} 시작 문구를 찾지 못함(앞 행 이후): ${r[k]}`);
+            cur = p + 1;
+            return p;
+          });
+          return starts.map((s, i) => text.slice(s, i + 1 < starts.length ? starts[i + 1] : text.length).trim().split('\n\n'));
+        };
+        const kc = cut(sec, 0, '번역'), lc = cut(lsec, 1, '라틴어'), ec = cut(esec, 2, '영어');
+        const seg = (cls, ps) => `<div class="${cls}">${ps.map((p) => `<p>${inline(p, ctx)}</p>`).join('')}</div>`;
+        rows.forEach((_, i) => {
+          const rid = i === 0 ? `${sid}-intro` : `${sid}-intro-${i + 1}`;
+          ids.add(rid);
+          const last = i === rows.length - 1;
+          const kh = seg('ko', kc[i]);
+          html.push(`<div class="blk intro" id="${rid}">${last ? withGloss(kh, `${sid}-intro`) : kh}<div class="side">${seg('en', ec[i])}${seg('la', lc[i])}</div></div>`);
+        });
+      }
     }
     for (const item of sec.items) {
       if (item.heading) html.push(`<h3 class="item">${esc(item.heading)}</h3>`);

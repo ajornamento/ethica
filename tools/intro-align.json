@@ -1,0 +1,48 @@
+{
+  "_설명": "서문·부록처럼 덩치가 큰 도입부를 번역·라틴어·영어 대응 단락으로 나누어 보이기 위한 표. 키는 '부|번역 파일의 ## 제목'. 각 행은 [번역 시작 문구, 라틴어 시작 문구, 영어 시작 문구]이며, 각 언어의 도입부 전체를 이 문구 위치에서 잘라 행마다 한 덩어리로 보여 준다. 문구는 원문에 한 번 이상 나와야 하고(앞 행 이후에서 처음 나오는 곳을 쓴다), 없으면 build-html.mjs가 오류를 낸다. 표에 없는 도입부는 예전처럼 통째로 보여 준다. 원문 파일(ko·la·en)은 건드리지 않는다.",
+  "1|부록": [
+    ["지금까지 나는 신의 본성", "His Dei naturam", "In the foregoing I have explained"],
+    ["그런데 내가 여기서 지적하려는", "Et quoniam omnia quæ hic", "All such opinions spring"],
+    ["이것들을 인간 정신의 본성으로부터", "Verum hæc ab humanæ", "However, this is not the place"],
+    ["그러나 그것을 다른 사람에게서", "Sin autem easdem", "If they cannot learn"],
+    ["그러나 자연이 헛되이", "Sed dum quæsiverunt", "but in their endeavor"],
+    ["이로써 나는 먼저 약속한 것을", "His satis explicui", "I have now sufficiently explained"],
+    ["다음으로 이 학설은 신의 완전성을", "Deinde hæc doctrina Dei perfectionem", "Further, this doctrine does away"],
+    ["또 이 학설을 따르는 이들이", "Nec hic prætereundum", "We must not omit to notice"],
+    ["그래서 기적의 참된 원인을", "Atque hinc fit ut qui miraculorum", "Hence anyone who seeks"],
+    ["사람들은 일어나는 모든 일이", "Postquam homines sibi persuaserunt", "After men persuaded themselves"],
+    ["곧 그들은 건강과 신에 대한 숭배", "Nempe id omne quod ad valetudinem", "Everything which conduces to health"],
+    ["나머지 개념들도", "Cæteræ deinde notiones", "The other abstract notions"],
+    ["그러므로 (이 점도 지나가며", "Quare non mirum est", "We need no longer wonder"],
+    ["그러므로 우리는 대중이", "Videmus itaque omnes notiones", "We have now perceived"],
+    ["많은 사람이 이런 식으로", "Solent enim multi sic", "Many argue in this way."],
+    ["내가 여기서 지적하기로 한", "Hæc sunt quæ hic notare", "Such are the misconceptions"]
+  ],
+  "3|서문": [
+    ["정동(affectus)과 인간의 삶의 방식에", "Plerique qui de affectibus", "Most writers on the emotions"],
+    ["그렇다고 훌륭한 사람들이", "Non defuerunt tamen", "Still there has been no lack"],
+    ["그들에게는 내가 인간의 악덕", "His sine dubio mirum", "Such persons will, doubtless"],
+    ["그러므로 나는 앞에서 신과 정신을", "De affectuum itaque natura", "I shall, therefore, treat of the nature"]
+  ],
+  "4|서문": [
+    ["정동을 조절하고 억제하는", "Humanam impotentiam", "Human infirmity"],
+    ["어떤 것을 만들기로 정하고", "Qui rem aliquam", "When a man has purposed"],
+    ["그러나 사람들이 보편 관념을", "Sed postquam homines ideas", "But, after men began"],
+    ["우리는 1부의 부록에서", "Ostendimus enim", "Now we showed in the Appendix"],
+    ["그러므로 완전성과 불완전성은", "Perfectio igitur et imperfectio", "Perfection and imperfection, then"],
+    ["선과 악에 대해서도", "Bonum et malum quod attinet", "As for the terms good and bad"],
+    ["그러므로 이후 나는 선(bonum)이란", "Per bonum itaque", "In what follows, then"],
+    ["다음으로 나는 완전성이란 일반적으로", "Deinde per perfectionem in genere", "Lastly, by perfection in general"]
+  ],
+  "5|서문": [
+    ["나는 이제 마침내", "Transeo tandem", "At length I pass"],
+    ["그러나 지성이 어떤 방식과", "Quomodo autem et qua via", "It is no part of my design"],
+    ["우리가 정동에 대해 절대적인", "Nam nos in ipsos", "That we do not possess"],
+    ["데카르트는 이 견해를", "Huic opinioni non parum", "To this opinion Descartes"],
+    ["게다가 그는 정신의 각 의지가", "Præterea statuit unamquamque", "He further asserted"],
+    ["이로부터 그는, 아무리 약한", "Ex his concludit", "He thence concludes"],
+    ["이것이 (그의 말에서", "Hæc est clarissimi", "Such is the doctrine"],
+    ["또한 나는 정신이 이 송과선에", "Deinde pervelim", "Further, I should much like"],
+    ["그러므로 정신의 역량은 앞에서", "Igitur quia mentis", "Therefore, since the power"]
+  ]
+}

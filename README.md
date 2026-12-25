@@ -26,6 +26,7 @@
 | `tdie/ko/tdie.md` | 『지성개선론』 한국어 번역(저본 라틴어). 번역이 한 줄이라도 있으면 변환기가 덮어쓰지 않음. 검사는 `node tools/check-tdie.mjs`. 번역어·대응표·검토 기록은 `notes/tdie-terms.md`, `notes/tdie-ethica-map.md`, `notes/review-tdie.md` | **여기에 번역** |
 | `ttp/ko/ch00.md` ~ `ch20.md` | 『신학정치론』 한국어 번역(저본 라틴어). 번역이 한 줄이라도 있으면 변환기가 덮어쓰지 않음. 검사는 `node tools/check-ttp.mjs`. 개요·대응표는 `notes/ttp-guide.md`, `notes/ttp-ethica-map.md` | **여기에 번역** |
 | `tools/build-html.mjs` | `ko/`·`la/`·`en/`·`gloss/`·`logic/`·`notes/` md → `html/` 생성 (`node tools/build-html.mjs`). 의존 관계·검색 색인도 여기서 만듭니다. 노트 변환은 `tools/build-notes-html.mjs`, 신학정치론 변환은 `tools/build-ttp-html.mjs`, 지성개선론 변환은 `tools/build-tdie-html.mjs`, 화면 자원(`app.js`, `style.css`)은 `tools/html-assets/` | 직접 작성 |
+| `tools/intro-align.json` | 1부 부록, 3~5부 서문을 번역·라틴어·영어 대응 단락으로 나누어 HTML에 보이는 표(각 행 = 세 언어의 시작 문구). 원문 파일은 건드리지 않고 화면만 나눕니다. 시작 문구를 못 찾으면 `build-html.mjs`가 오류를 냅니다. 번역 문장을 고쳐 시작 문구가 달라졌으면 여기도 고치세요 | 직접 작성 |
 | `tools/build-dependency-map.mjs` | `ko/` 인용 링크 → `notes/dependency-map.md` | 직접 작성 |
 | `tools/check-links.mjs`, `tools/check-gloss.mjs`, `tools/check-logic.mjs` | md 내부 링크 검사, 해설 검사(ID·길이·금지어·링크·커버리지), 논증 층 검사(ID·단계 번호·단계 참조·번역문이 인용한 근거의 누락) | 직접 작성 |
 | `tools/convert.mjs`, `convert-la.mjs`, `convert-nl.mjs`, `lib-align.mjs` | 영어·라틴어·네덜란드어 원문 → md 변환과 판본 대조 | 직접 작성 |
