@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스피노자의 감정 기하학 — 슬라이드</title>
+<style>
+html,body{margin:0;height:100%;background:#111;color:#ddd;font:15px/1.5 system-ui,"Malgun Gothic",sans-serif}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;background:#1b1b1b;font-size:14px}
+header a{color:#c9a85c;text-decoration:none}
+header .sp{flex:1}
+main{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+main img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.nav{position:absolute;top:0;bottom:0;width:18%;background:none;border:0;color:#fff;font-size:40px;opacity:0;cursor:pointer}
+.nav:hover{opacity:.5;background:linear-gradient(90deg,#0008,#0000)}
+#next{right:0;background:none}#next:hover{background:linear-gradient(270deg,#0008,#0000)}
+#prev{left:0}
+footer{display:flex;gap:6px;overflow-x:auto;padding:8px;background:#1b1b1b}
+footer img{height:54px;aspect-ratio:16/9;object-fit:cover;opacity:.5;cursor:pointer;border:2px solid transparent;border-radius:3px}
+footer img.on{opacity:1;border-color:#c9a85c}
+</style>
+</head>
+<body>
+<header><a href="index.html">← 읽기</a><a href="notes/diagrams.html">개념 도식·표</a><span class="sp"></span><span id="pos"></span><a id="full" href="#">전체 화면</a></header>
+<main><img id="img" alt=""><button class="nav" id="prev" aria-label="이전">‹</button><button class="nav" id="next" aria-label="다음">›</button></main>
+<footer id="th"></footer>
+<script>
+const N=14,pad=n=>String(n).padStart(2,'0'),src=n=>'affect-slides/slide'+pad(n)+'.jpg';
+let i=Math.min(N,Math.max(1,parseInt(location.hash.slice(1))||1));
+const img=document.getElementById('img'),th=document.getElementById('th'),pos=document.getElementById('pos');
+for(let n=1;n<=N;n++){const t=document.createElement('img');t.src=src(n);t.loading='lazy';t.alt=n+'번';t.onclick=()=>go(n);th.appendChild(t);}
+function go(n){i=Math.min(N,Math.max(1,n));img.src=src(i);img.alt=i+'번 슬라이드';pos.textContent=i+' / '+N;history.replaceState(null,'','#'+i);
+ [...th.children].forEach((c,k)=>c.classList.toggle('on',k+1===i));th.children[i-1].scrollIntoView({inline:'center',block:'nearest'});}
+document.getElementById('prev').onclick=()=>go(i-1);document.getElementById('next').onclick=()=>go(i+1);
+document.getElementById('full').onclick=e=>{e.preventDefault();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1);}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1);}else if(e.key==='Home')go(1);else if(e.key==='End')go(N);});
+go(i);
+</script>
+</body>
+</html>
