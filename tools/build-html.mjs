@@ -345,6 +345,8 @@ const dres = buildTdie({ ROOT, OUT, shell, esc, log });
 const nres = buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle: SEC_BY_TITLE, enSec, log, ttpIds: tres.ids, tdieMap: dres.chapOf });
 fs.writeFileSync(path.join(OUT, 'search-index.js'), 'window.ETHICA_IDX=' + JSON.stringify(built.flatMap((b) => b.idx).concat(tres.idx, dres.idx)) + ';\n');
 for (const f of ['style.css', 'app.js', 'sw.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', '.nojekyll']) fs.copyFileSync(path.join(ROOT, 'tools', 'html-assets', f), path.join(OUT, f));
+fs.copyFileSync(path.join(ROOT, 'tools', 'html-assets', 'affect-slides.html'), path.join(OUT, 'affect-slides.html'));
+fs.cpSync(path.join(ROOT, 'tools', 'html-assets', 'affect-slides'), path.join(OUT, 'affect-slides'), { recursive: true });
 
 for (const b of built) {
   const s = b.stat;

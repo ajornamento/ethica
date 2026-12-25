@@ -48,6 +48,7 @@ export function buildNotes({ ROOT, OUT, shell, esc, idsByPart, secByTitle, enSec
       if (!tdieMap?.has(id)) { stat.broken++; log.push(`  깨진 링크(notes/${cur}): tdie#${id}`); return '../tdie/index.html'; }
       return `../tdie/ch${String(tdieMap.get(id) + 1).padStart(2, '0')}.html#${id}`;
     }
+    if (u === '../html/affect-slides.html') return '../affect-slides.html';
     if (/^\.\.\/nl\//.test(u)) return null;
     m = u.match(/^([\w-]+)\.md(#.*)?$/);
     if (m && names.has(m[1])) return `${m[1]}.html${m[2] ?? ''}`;
