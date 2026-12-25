@@ -143,5 +143,6 @@
 
 - 증명의 단계별 구조: `logic/part1.md` ~ `part5.md`와 [논증 표기법](notation.md)
 - 각 정리의 의존 관계: [정리 의존 관계 지도](dependency-map.md)
+- 부별 줄거리: [1부](part1-summary.md) · [2부](part2-summary.md) · [3부](part3-summary.md) · [4부](part4-summary.md) · [5부](part5-summary.md) 요약
 - 개념의 구조도: [개념 도식·표](diagrams.md)
 - 같은 문제를 다룬 대화형 질문: [질문과 답](qa.md)
