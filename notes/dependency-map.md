@@ -16,13 +16,13 @@
 | 1 | [E2P17](../ko/part2.md#e2p17) | 26 |
 | 2 | [E3P11](../ko/part3.md#e3p11) | 26 |
 | 3 | [E2P11](../ko/part2.md#e2p11) | 25 |
-| 4 | [E3P7](../ko/part3.md#e3p7) | 25 |
-| 5 | [E3P13](../ko/part3.md#e3p13) | 25 |
+| 4 | [E3P13](../ko/part3.md#e3p13) | 25 |
+| 5 | [E3P7](../ko/part3.md#e3p7) | 24 |
 | 6 | [E2P13](../ko/part2.md#e2p13) | 22 |
 | 7 | [E3P3](../ko/part3.md#e3p3) | 21 |
 | 8 | [E2P16](../ko/part2.md#e2p16) | 19 |
 | 9 | [E1P15](../ko/part1.md#e1p15) | 18 |
-| 10 | [E2P7](../ko/part2.md#e2p7) | 17 |
+| 10 | [E2P7](../ko/part2.md#e2p7) | 18 |
 | 11 | [E2P40](../ko/part2.md#e2p40) | 17 |
 | 12 | [E3P27](../ko/part3.md#e3p27) | 17 |
 | 13 | [E3P9](../ko/part3.md#e3p9) | 14 |
@@ -117,7 +117,7 @@
 | [E2P4](../ko/part2.md#e2p4) | [E1P14](../ko/part1.md#e1p14), [E1P30](../ko/part1.md#e1p30) | — | 0 |
 | [E2P5](../ko/part2.md#e2p5) | [E1A4](../ko/part1.md#e1a4), [E1P10](../ko/part1.md#e1p10), [E1P25](../ko/part1.md#e1p25), [E2P3](../ko/part2.md#e2p3) | — | 0 |
 | [E2P6](../ko/part2.md#e2p6) | [E1A4](../ko/part1.md#e1a4), [E1P10](../ko/part1.md#e1p10) | — | 9 |
-| [E2P7](../ko/part2.md#e2p7) | [E1A4](../ko/part1.md#e1a4) | — | 17 |
+| [E2P7](../ko/part2.md#e2p7) | [E1A4](../ko/part1.md#e1a4) | — | 18 |
 | [E2P8](../ko/part2.md#e2p8) | — | — | 7 |
 | [E2P9](../ko/part2.md#e2p9) | [E1P28](../ko/part1.md#e1p28), [E2P3](../ko/part2.md#e2p3), [E2P6](../ko/part2.md#e2p6), [E2P7](../ko/part2.md#e2p7), [E2P8](../ko/part2.md#e2p8) | — | 9 |
 | [E2P10](../ko/part2.md#e2p10) | [E1P7](../ko/part1.md#e1p7), [E1P15](../ko/part1.md#e1p15), [E1P25](../ko/part1.md#e1p25), [E2D2](../ko/part2.md#e2d2), [E2A1](../ko/part2.md#e2a1) | [E1P5](../ko/part1.md#e1p5) | 2 |
@@ -194,7 +194,7 @@
 | [E3P4](../ko/part3.md#e3p4) | — | — | 8 |
 | [E3P5](../ko/part3.md#e3p5) | — | — | 4 |
 | [E3P6](../ko/part3.md#e3p6) | [E1P25](../ko/part1.md#e1p25), [E1P34](../ko/part1.md#e1p34), [E3P4](../ko/part3.md#e3p4) | — | 10 |
-| [E3P7](../ko/part3.md#e3p7) | [E1P29](../ko/part1.md#e1p29), [E1P36](../ko/part1.md#e1p36), [E3P6](../ko/part3.md#e3p6) | — | 25 |
+| [E3P7](../ko/part3.md#e3p7) | [E1P29](../ko/part1.md#e1p29), [E1P36](../ko/part1.md#e1p36), [E3P6](../ko/part3.md#e3p6) | — | 24 |
 | [E3P8](../ko/part3.md#e3p8) | [E3P4](../ko/part3.md#e3p4) | — | 1 |
 | [E3P9](../ko/part3.md#e3p9) | [E2P23](../ko/part2.md#e2p23), [E3P3](../ko/part3.md#e3p3), [E3P7](../ko/part3.md#e3p7), [E3P8](../ko/part3.md#e3p8) | — | 14 |
 | [E3P10](../ko/part3.md#e3p10) | [E2P9](../ko/part2.md#e2p9), [E2P11](../ko/part2.md#e2p11), [E2P13](../ko/part2.md#e2p13), [E3P5](../ko/part3.md#e3p5), [E3P7](../ko/part3.md#e3p7) | — | 2 |
@@ -215,7 +215,7 @@
 | [E3P25](../ko/part3.md#e3p25) | [E2P17](../ko/part2.md#e2p17), [E3P12](../ko/part3.md#e3p12), [E3P13](../ko/part3.md#e3p13), [E3P21](../ko/part3.md#e3p21) | — | 5 |
 | [E3P26](../ko/part3.md#e3p26) | [E3P21](../ko/part3.md#e3p21), [E3P23](../ko/part3.md#e3p23) | — | 4 |
 | [E3P27](../ko/part3.md#e3p27) | [E2P16](../ko/part2.md#e2p16), [E2P17](../ko/part2.md#e2p17), [E3P9](../ko/part3.md#e3p9), [E3P13](../ko/part3.md#e3p13), [E3P21](../ko/part3.md#e3p21), [E3P22](../ko/part3.md#e3p22), [E3P23](../ko/part3.md#e3p23) | — | 17 |
-| [E3P28](../ko/part3.md#e3p28) | [E2P11](../ko/part2.md#e2p11), [E2P17](../ko/part2.md#e2p17), [E3P7](../ko/part3.md#e3p7), [E3P9](../ko/part3.md#e3p9), [E3P12](../ko/part3.md#e3p12), [E3P13](../ko/part3.md#e3p13), [E3P20](../ko/part3.md#e3p20) | — | 12 |
+| [E3P28](../ko/part3.md#e3p28) | [E2P7](../ko/part2.md#e2p7), [E2P11](../ko/part2.md#e2p11), [E2P17](../ko/part2.md#e2p17), [E3P9](../ko/part3.md#e3p9), [E3P12](../ko/part3.md#e3p12), [E3P13](../ko/part3.md#e3p13), [E3P20](../ko/part3.md#e3p20) | — | 12 |
 | [E3P29](../ko/part3.md#e3p29) | [E3P13](../ko/part3.md#e3p13), [E3P27](../ko/part3.md#e3p27) | — | 6 |
 | [E3P30](../ko/part3.md#e3p30) | [E2P19](../ko/part2.md#e2p19), [E2P23](../ko/part2.md#e2p23), [E3P27](../ko/part3.md#e3p27) | [E2P17](../ko/part2.md#e2p17), [E3P13](../ko/part3.md#e3p13), [E3P25](../ko/part3.md#e3p25) | 8 |
 | [E3P31](../ko/part3.md#e3p31) | [E3P17](../ko/part3.md#e3p17), [E3P27](../ko/part3.md#e3p27) | [E3P28](../ko/part3.md#e3p28), [E3P29](../ko/part3.md#e3p29) | 7 |
@@ -312,7 +312,7 @@
 | [E4A1](../ko/part4.md#e4a1) | — | — | 3 |
 | [E4P1](../ko/part4.md#e4p1) | [E2P32](../ko/part2.md#e2p32), [E2P33](../ko/part2.md#e2p33), [E2P35](../ko/part2.md#e2p35), [E3P4](../ko/part3.md#e3p4) | [E2P16](../ko/part2.md#e2p16), [E2P17](../ko/part2.md#e2p17) | 1 |
 | [E4P2](../ko/part4.md#e4p2) | [E3D1](../ko/part3.md#e3d1), [E3D2](../ko/part3.md#e3d2) | — | 0 |
-| [E4P3](../ko/part4.md#e4p3) | [E4A1](../ko/part4.md#e4a1) | — | 5 |
+| [E4P3](../ko/part4.md#e4p3) | [E4A1](../ko/part4.md#e4a1) | — | 4 |
 | [E4P4](../ko/part4.md#e4p4) | [E1P16](../ko/part1.md#e1p16), [E1P21](../ko/part1.md#e1p21), [E1P24](../ko/part1.md#e1p24), [E1P34](../ko/part1.md#e1p34), [E3P4](../ko/part3.md#e3p4), [E3P6](../ko/part3.md#e3p6), [E3P7](../ko/part3.md#e3p7) | — | 2 |
 | [E4P5](../ko/part4.md#e4p5) | [E2P16](../ko/part2.md#e2p16), [E3D1](../ko/part3.md#e3d1), [E3D2](../ko/part3.md#e3d2), [E3P7](../ko/part3.md#e3p7) | — | 6 |
 | [E4P6](../ko/part4.md#e4p6) | [E4P3](../ko/part4.md#e4p3) | — | 5 |
@@ -368,7 +368,7 @@
 | [E4P56](../ko/part4.md#e4p56) | [E2P43](../ko/part2.md#e2p43), [E4D8](../ko/part4.md#e4d8), [E4P22](../ko/part4.md#e4p22), [E4P24](../ko/part4.md#e4p24) | [E4P18](../ko/part4.md#e4p18) | 0 |
 | [E4P57](../ko/part4.md#e4p57) | [E3P13](../ko/part3.md#e3p13), [E3AFF28](../ko/part3.md#e3aff28) | [E3P41](../ko/part3.md#e3p41), [E3P55](../ko/part3.md#e3p55) | 1 |
 | [E4P58](../ko/part4.md#e4p58) | [E3AFF30](../ko/part3.md#e3aff30), [E4P37](../ko/part4.md#e4p37) | [E4P44](../ko/part4.md#e4p44), [E4P52](../ko/part4.md#e4p52) | 0 |
-| [E4P59](../ko/part4.md#e4p59) | [E3D2](../ko/part3.md#e3d2), [E3P3](../ko/part3.md#e3p3), [E3AFF1](../ko/part3.md#e3aff1), [E3AFF4](../ko/part3.md#e3aff4), [E4P3](../ko/part4.md#e4p3), [E4P19](../ko/part4.md#e4p19), [E4P41](../ko/part4.md#e4p41), [E4P43](../ko/part4.md#e4p43), [E4P45](../ko/part4.md#e4p45) | — | 1 |
+| [E4P59](../ko/part4.md#e4p59) | [E3D2](../ko/part3.md#e3d2), [E3P3](../ko/part3.md#e3p3), [E3AFF1](../ko/part3.md#e3aff1), [E3AFF4](../ko/part3.md#e3aff4), [E4P19](../ko/part4.md#e4p19), [E4P41](../ko/part4.md#e4p41), [E4P43](../ko/part4.md#e4p43), [E4P45](../ko/part4.md#e4p45) | — | 1 |
 | [E4P60](../ko/part4.md#e4p60) | [E3P6](../ko/part3.md#e3p6), [E3P7](../ko/part3.md#e3p7), [E3P12](../ko/part3.md#e3p12), [E4P6](../ko/part4.md#e4p6) | [E4P9](../ko/part4.md#e4p9), [E4P44](../ko/part4.md#e4p44) | 1 |
 | [E4P61](../ko/part4.md#e4p61) | [E3D2](../ko/part3.md#e3d2), [E3P3](../ko/part3.md#e3p3), [E3AFF1](../ko/part3.md#e3aff1) | — | 2 |
 | [E4P62](../ko/part4.md#e4p62) | [E2D4](../ko/part2.md#e2d4), [E2P41](../ko/part2.md#e2p41), [E2P43](../ko/part2.md#e2p43), [E2P44](../ko/part2.md#e2p44) | [E2P31](../ko/part2.md#e2p31), [E4P16](../ko/part4.md#e4p16) | 1 |

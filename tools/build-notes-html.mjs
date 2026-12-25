@@ -6,7 +6,7 @@ const GROUPS = [
   ['용어', [['glossary', '용어집'], ['terms-to-confirm', '번역어 확정 목록']]],
   ['읽기', [['reading-guide', '읽기 순서 가이드'], ['glossary-quick', '핵심어 12가지'], ['diagrams', '개념 도식·표'], ['notation', '논증 표기법'], ['part1-summary', '1부 요약'], ['part2-summary', '2부 요약'], ['part3-summary', '3부 요약'], ['part4-summary', '4부 요약'], ['part5-summary', '5부 요약'], ['qa', '질문과 답'], ['logic-review', '스피노자 정의와 공리의 논리 검토']]],
   ['자가 점검', [['quiz-part1', '1부 문제'], ['quiz-part2', '2부 문제'], ['quiz-part3', '3부 문제'], ['quiz-part4', '4부 문제'], ['quiz-part5', '5부 문제']]],
-  ['번역 검토 노트', [['review-part1', '1부 검토 노트'], ['review-part2', '2부 검토 노트'], ['review-part3', '3부 검토 노트'], ['review-part4', '4부 검토 노트'], ['review-part5', '5부 검토 노트'], ['review-all', '1~5부 전체 검토']]],
+  ['번역 검토 노트', [['review-part1', '1부 검토 노트'], ['review-part2', '2부 검토 노트'], ['review-part3', '3부 검토 노트'], ['review-part4', '4부 검토 노트'], ['review-part5', '5부 검토 노트'], ['review-all', '1~5부 전체 검토'], ['review-log', '번역 재검토 기록']]],
   ['라틴어', [['latin-grammar', '라틴어 독해 1: 기능어와 구문'], ['latin-vocab', '라틴어 독해 2: 빈출 어휘']]],
   ['신학정치론', [['ttp-guide', '신학정치론으로 읽는 에티카'], ['ttp-ethica-map', '신학정치론 ↔ 에티카 대응표'], ['ttp-terms', '신학정치론 번역어 노트'], ['ttp-alignment', '영어·라틴어 단락 대조']]],
   ['지성개선론', [['tdie-ethica-map', '지성개선론 ↔ 에티카 대응표'], ['tdie-terms', '지성개선론 번역어 노트']]],
