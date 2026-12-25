@@ -156,6 +156,9 @@ details.deps a { white-space: nowrap; }
   .blk { grid-template-columns: minmax(0, 1fr); }
   .side { margin-top: .4rem; padding-left: .8rem; border-left: 3px solid var(--line); }
   .bar input[type=text] { width: 8rem; }
+  /* 폰: 머리글이 여러 줄로 접혀 화면을 많이 차지하므로, 아래로 내리면 숨기고 위로 올리면 다시 보인다(app.js가 .away를 붙인다) */
+  .bar { transition: transform .2s ease; }
+  .bar.away { transform: translateY(-100%); }
 }
 @media print {
   .bar, .toc, .pager, #qres, .blk .rd, #kkbar, #toast, #helpd { display: none !important; }
