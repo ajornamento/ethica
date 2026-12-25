@@ -170,7 +170,7 @@
       function paint() { var on = !!rset[key]; blk.classList.toggle('read', on); b.textContent = on ? '✓' : '○'; b.title = on ? '읽음 표시 해제' : '읽음으로 표시'; }
       b.addEventListener('click', function () { if (rset[key]) delete rset[key]; else rset[key] = 1; paint(); saveRead(); showProg(); });
       paint();
-      blk.appendChild(b);
+      (blk.querySelector('.ko') || blk).appendChild(b);
     });
   }
   function applyHide() { body.classList.toggle('hide-read', rs.hide); if (thr) thr.checked = rs.hide; }
