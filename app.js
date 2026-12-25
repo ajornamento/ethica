@@ -30,6 +30,29 @@
   // 이동한 블록(#id)에 해설이 있으면 그 블록의 해설을 펼치지는 않는다(접힌 채 유지).
   apply();
 
+  // 폰(폭 900px 이하): 아래로 스크롤하면 머리글을 숨기고, 위로 스크롤하거나 입력칸·항목 목록을 쓸 때 다시 보인다.
+  var bar = document.querySelector('.bar'), lastY = window.pageYOffset, tick = false;
+  if (bar) {
+    var narrow = window.matchMedia('(max-width: 900px)');
+    var showBar = function () { bar.classList.remove('away'); };
+    var barBusy = function () {
+      var t = document.getElementById('toc');
+      return bar.contains(document.activeElement) && document.activeElement.tagName !== 'BODY' || (t && !t.hidden);
+    };
+    window.addEventListener('scroll', function () {
+      if (tick) return;
+      tick = true;
+      window.requestAnimationFrame(function () {
+        tick = false;
+        var y = window.pageYOffset, dy = y - lastY;
+        if (!narrow.matches || y < 80 || dy < -8) { showBar(); lastY = y; }
+        else if (dy > 8 && !barBusy()) { bar.classList.add('away'); lastY = y; }
+        else if (Math.abs(dy) > 8) lastY = y;
+      });
+    }, { passive: true });
+    bar.addEventListener('focusin', showBar);
+  }
+
   var toc = document.getElementById('toc'), tbtn = document.getElementById('tocbtn');
   if (tbtn && toc) {
     tbtn.addEventListener('click', function () { toc.hidden = !toc.hidden; });
