@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>번역 재검토 기록 · 에티카</title>
+<script>try{var z=parseFloat(localStorage.getItem('ethica-fz'));if(z>=0.8&&z<=2.5)document.documentElement.style.setProperty('--zoom',z)}catch(e){}</script>
+<meta name="theme-color" content="#7a3b1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="에티카">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-part="0" data-base="../">
+<header class="bar">
+<a href="../index.html">목차</a>
+<a href="../ttp/index.html">신학정치론</a>
+<a href="../tdie/index.html">지성개선론</a>
+<a href="../notes/index.html">노트</a>
+
+
+
+<span class="sp"></span>
+
+<span class="fz"><button id="fz-m" type="button" title="글자 작게" aria-label="글자 작게">가−</button><button id="fz-r" type="button" title="기본 크기로" aria-label="글자 크기 기본으로">100%</button><button id="fz-p" type="button" title="글자 크게" aria-label="글자 크게">가+</button></span>
+<button id="b-copy" type="button" title="이 페이지의 주소를 복사합니다" hidden>주소 복사</button>
+<button id="b-install" type="button" title="폰이나 PC의 홈 화면에 앱처럼 추가합니다" hidden>홈 화면에 추가</button>
+<input type="text" id="q" placeholder="검색 (본문·해설)" autocomplete="off">
+<input type="text" id="jump" placeholder="바로가기: 3.7, e4app9  ( / )" autocomplete="off">
+</header>
+<div id="qres" hidden></div>
+
+<main>
+<div class="doc"><p class="note"><a href="index.html">← 노트 목록</a></p><h1>번역 재검토 기록</h1>
+<p>정리·증명 본문을 부별로 다시 읽으며 고친 곳을 남기는 노트입니다. 앞선 검토는 <a href="review-all.html">1~5부 전체 검토</a>와 부별 검토 노트(<code>review-partN.md</code>)에 있고, 이 노트는 그 뒤에 한 번 더 읽은 기록입니다. 읽은 부가 늘 때마다 아래에 이어서 씁니다.</p>
+<h2>방법</h2>
+<ol><li><code>ko/</code>의 번역문만 읽으면서, 한국어로 문장 구조와 주어·지시어가 분명한지 봅니다.</li><li>걸리는 곳은 라틴어(<code>la/</code>)와 대조해 오역인지, 어색한 문체인지 가립니다.</li><li>오역이나 모호한 곳만 고치고, 라틴어에 충실해서 투박한 곳은 그대로 둡니다. 그대로 둔 곳도 이유와 함께 적습니다.</li><li>고친 뒤 <code>node tools/build-html.mjs</code>, <code>check-links.mjs</code>, <code>check-gloss.mjs</code>, <code>check-logic.mjs</code>를 돌립니다.</li></ol>
+<h2>진행 상황</h2>
+<div class="tw"><table><thead><tr><th>부</th><th>정리·증명 1차</th><th>정리·증명 재검토</th><th>비고</th></tr></thead><tbody><tr><td>1부</td><td>완료</td><td>완료</td><td>아래 기록. 부록은 별도로 두 번 검토</td></tr><tr><td>2부</td><td>완료</td><td>완료</td><td>아래 기록</td></tr><tr><td>3부</td><td>완료</td><td>완료</td><td>아래 기록. 정동의 정의 48개 본문·설명은 이번 재검토 범위 밖</td></tr><tr><td>4부</td><td>완료</td><td>완료</td><td>아래 기록. 정의·공리는 읽었으나 고친 곳 없음</td></tr><tr><td>5부</td><td>완료</td><td>완료</td><td>아래 기록. 공리는 읽었으나 고친 곳 없음</td></tr></tbody></table></div>
+<p>서문·부록(1부 부록, 2~5부 서문, 4부 부록)과 3부 정동의 정의는 앞서 따로 읽고 라틴어와 대조했습니다.</p>
+<h2>2부 재검토 (고친 곳 8)</h2>
+<div class="tw"><table><thead><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr></thead><tbody><tr><td><a href="../part2.html#e2p3s">정리 3 주석</a></td><td>"우리에게 신이 행동하지 않는다고 파악하는 것은"</td><td>"우리가 신이 행동하지 않는다고 파악하는 것은"</td><td>파악하는 주체가 "우리"인데 조사가 "에게"라서 주어가 어긋났습니다.</td></tr><tr><td><a href="../part2.html#e2p17d">정리 17 증명</a></td><td>"(그 존재를 배제하는 다른 방식으로) 인간 신체가 촉발될 때까지"</td><td>괄호 없이 "그 존재를 배제하는 다른 방식으로 인간 신체가 촉발될 때까지"</td><td>괄호가 삽입구로 읽혀 "촉발될 때까지"와 떨어졌습니다.</td></tr><tr><td><a href="../part2.html#e2p17s">정리 17 주석</a></td><td>"마치 참된 원인으로 보인 것처럼"</td><td>"마치 참된 원인으로부터 보인 것처럼"</td><td>원인으로 "보이다"가 아니라 원인에서 비롯해 보인다는 뜻입니다.</td></tr><tr><td><a href="../part2.html#e2p21s">정리 21 주석</a></td><td>"나는 말한다. 정신의 관념과 정신 자체는 … 따라 나온다."</td><td>"정신의 관념과 정신 자체는 … 주어지는 것으로 따라 나온다고 나는 말한다."</td><td>라틴어 "Mentis inquam idea et ipsa mens … sequuntur dari"는 한 문장입니다. 끊어 쓰면 "주어지는 것으로"의 걸림이 사라집니다.</td></tr><tr><td><a href="../part2.html#e2p40d">정리 40 증명</a></td><td>"신이 무한한 한에서도, 매우 많은 개별 사물의 관념들로 촉발된 한에서도 아니고 오직 …"</td><td>"신이 무한한 한에서도 아니고 …한 한에서도 아니라 오직 …"</td><td>부정이 두 항목에 모두 걸리도록 연결을 바로잡았습니다.</td></tr><tr><td><a href="../part2.html#e2p40s2">정리 40 주석 2</a></td><td>"그리고 이는 훨씬 더 분명하다."</td><td>"이 경우는 훨씬 더 분명하다."</td><td>"이"가 가리키는 것이 불분명했습니다. 앞 문장의 경우(수)를 가리킵니다.</td></tr><tr><td><a href="../part2.html#e2p49s">정리 49 주석</a> 첫째 반론 답</td><td>"지성으로 명석하고 판명한 관념들만 이해한다면"</td><td>"그들이 지성으로 …"</td><td>조건절의 주어가 비어 있었습니다.</td></tr><tr><td>정리 49 주석 셋째 반론 답</td><td>"정신을 보면 서로 존재자와 비존재자의 관계에 있기 때문이다"</td><td>"정신에 관한 한 서로 …"</td><td>"보면"은 라틴어 quoad mentem(정신에 관한 한)과 맞지 않습니다.</td></tr></tbody></table></div>
+<h3>그대로 둔 곳 (2부)</h3>
+<ul><li>정리 6 따름정리: 딱딱하지만 원문에 충실합니다.</li><li>정리 19 증명의 "또는": 라틴어 vel quia와 맞습니다.</li><li>요청 5 "밀어내는 외부 물체의 흔적": 조금 모호하지만 원문 구조를 따랐습니다.</li><li>정리 30 증명 "그런 원인들", 정리 43 증명 "이 관념 A의 적합한 관념": 읽는 데 문제가 없습니다.</li></ul>
+<h2>3부 재검토 (고친 곳 9)</h2>
+<div class="tw"><table><thead><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr></thead><tbody><tr><td><a href="../part3.html#e3p15d">정리 15 증명</a></td><td>"(가정에 의해) 그 자체로는 …증대시키지도 감소시키지도 않는 첫째 정동으로 그 참된 원인에 의해 촉발될 때"</td><td>"첫째 정동으로, 곧 (가정에 의해) 그 자체로는 …않는 그 참된 원인에 의해 촉발될 때"</td><td>라틴어에서 "그 자체로는 …않는"은 정동이 아니라 "참된 원인(vera causa)"을 꾸밉니다.</td></tr><tr><td><a href="../part3.html#e3p23s">정리 23 주석</a></td><td>"(곧 정리 27에서 보이겠듯이)"</td><td>"(정리 27에서 곧 보이겠듯이)"</td><td>라틴어 mox는 "머지않아"입니다. "곧"이 "즉"으로 읽혔습니다.</td></tr><tr><td><a href="../part3.html#e3p24s">정리 24 주석</a></td><td>"…기뻐하도록 처하게 하는"</td><td>"…기뻐하도록 기울게 하는"</td><td>disponere. "처하게 하다"는 한국어로 자연스럽지 않습니다.</td></tr><tr><td><a href="../part3.html#e3p26s">정리 26 주석</a></td><td>"그 존재를 배제하고 인간 자신의 행위 역량을 규정하는 것들"</td><td>"이것들의 존재를 배제하고 인간 자신의 행위 역량을 한정하는 것들"</td><td>라틴어 horum(이것들의)이 가리키는 것이 "그"로는 모호했고, determinare는 여기서 "한정하다"입니다.</td></tr><tr><td><a href="../part3.html#e3p27d_4">정리 27 따름정리 3 증명</a></td><td>"그 사물의 존재를 제거하는 것, 곧 그 사물을 파괴하는 것"</td><td>"(슬픔으로 촉발하는) 그것의 존재를 제거하는 것, 곧 그것을 파괴하는 것"</td><td>파괴 대상은 연민하는 사물이 아니라 그것을 슬프게 하는 것입니다. 라틴어 ejus rei가 그것을 가리킵니다.</td></tr><tr><td><a href="../part3.html#e3p32s">정리 32 주석</a></td><td>"…행위를 하도록 처하게 되는 방식"</td><td>"…행위를 하도록 마련되는 방식"</td><td>disponere.</td></tr><tr><td><a href="../part3.html#e3p39s">정리 39 주석</a></td><td>"그런데 인간을 자기가 원하는 것을 원하지 않고 자기가 원하지 않는 것을 원하도록 처하게 하는 이 정동을 겁이라 한다."</td><td>"그 밖에 인간을 자기가 원하는 것을 원하지 않거나 자기가 원하지 않는 것을 원하게 되도록 기울게 하는 이 정동을 겁이라 한다."</td><td>Caeterum은 "그 밖에", vel은 "또는"입니다. "…피하도록 처하게 하는"도 "기울게 하는"으로 고쳤습니다.</td></tr><tr><td><a href="../part3.html#e3aff27x">정동의 정의 27 설명</a></td><td>"행할 수 없도록 처하게 되기 때문이다"</td><td>"행할 수 없는 상태에 놓이기 때문이다"</td><td>disponitur.</td></tr><tr><td><a href="../part3.html#e3aff32x">정동의 정의 32 설명</a></td><td>"관조하도록 처하게 된다"</td><td>"관조하는 상태가 된다"</td><td>뒤의 "이 상태 곧 노력"과 이어지게 했습니다.</td></tr></tbody></table></div>
+<h3>그대로 둔 곳 (3부)</h3>
+<ul><li>정리 7 증명: "곧"이 겹쳐 투박하지만 라틴어 hoc est를 따른 것입니다.</li><li>정리 17 증명 "기쁨의 노력으로": 라틴어 pari laetitiae conatu의 직역입니다.</li><li>정리 51 주석 "슬퍼하거나 기뻐하는 원인이 될 수 있음"과 "후회는 자기의 관념을 동반하는 슬픔": 어색해 보이지만 라틴어와 정확히 일치합니다.</li></ul>
+<h2>4부 재검토 (고친 곳 11)</h2>
+<div class="tw"><table><thead><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr></thead><tbody><tr><td><a href="../part4.html#e4p4d">정리 4 증명</a></td><td>"그것은 신의 무한한 역량에서, 따라서 … 신적 본성의 필연성에서, … 전체의 질서가 연역되어야 한다는 결론이 따라 나와야 할 것이다"</td><td>"그것은 신의 무한한 역량에서 따라 나와야 할 것이며, 따라서 … 신적 본성의 필연성으로부터 … 전체의 질서가 연역되어야 할 것이다"</td><td>라틴어는 "그것이 신의 역량에서 따라 나와야 하고, 따라서 자연 전체의 질서가 연역되어야 한다"는 두 갈래인데, 한 문장에 "에서"가 겹쳐 주어와 서술어를 찾기 어려웠습니다.</td></tr><tr><td><a href="../part4.html#e4p7d">정리 7 증명</a></td><td>"정신이 어떤 정동으로 갈등할 때"</td><td>"정신이 어떤 정동에 시달릴 때"</td><td>conflictari. 정동이 하나뿐인데 "갈등"이라고 하면 상반되는 둘이 있는 것처럼 읽힙니다.</td></tr><tr><td><a href="../part4.html#e4p15">정리 15</a>와 증명</td><td>"우리가 갈등하는 정동들" (2곳)</td><td>"우리가 시달리는 정동들"</td><td>같은 이유. affectibus quibus conflictamur.</td></tr><tr><td><a href="../part4.html#e4p33">정리 33</a>, <a href="../part4.html#e4p34">34</a>와 증명, <a href="../part4.html#e4p35d">35 증명</a></td><td>"수동인 정동들로 갈등하는 한에서" (4곳)</td><td>"수동인 정동들에 시달리는 한에서"</td><td>같은 이유. 인간 둘이 서로 갈등한다는 말과 섞여 헷갈립니다.</td></tr><tr><td><a href="../part4.html#e4p44s">정리 44 주석</a></td><td>"우리가 매일 갈등하는 정동들", "하나의 같은 정동으로 갈등하는 사람"</td><td>"시달리는 정동들", "하나의 같은 정동에 시달리는 사람"</td><td>같은 이유.</td></tr><tr><td><a href="../part4.html#e4p46d">정리 46 증명</a></td><td>"증오의 정동으로 갈등하지 않도록"</td><td>"증오의 정동에 시달리지 않도록"</td><td>같은 이유.</td></tr><tr><td><a href="../part4.html#e4p20s">정리 20 주석</a></td><td>"그의 상상을 이렇게 처하게 하고"</td><td>"…이렇게 마련하고"</td><td>disponere.</td></tr><tr><td><a href="../part4.html#e4p38">정리 38</a>과 증명</td><td>"촉발될 수 있게 처하게 하는 것", "신체를 이렇게 처하게 하여"</td><td>"…마련하는 것", "…마련하여"</td><td>disponere.</td></tr><tr><td><a href="../part4.html#e4p39s">정리 39 주석</a></td><td>"서로 다른 운동과 정지의 비율을 얻도록 처하게 될 때 죽는다"</td><td>"…비율을 얻는 상태가 될 때 죽는다"</td><td>disponi.</td></tr><tr><td><a href="../part4.html#e4p52s">정리 52 주석</a></td><td>"아무도 …노력하지 않으며, 이 자기만족은 칭찬으로 …"</td><td>"아무도 …노력하지 않기 때문이다. 또 이 자기만족은 칭찬으로 …"</td><td>라틴어 Nam(왜냐하면)이 빠져서 앞 문장의 이유가 아니라 별개의 사실처럼 읽혔습니다.</td></tr><tr><td><a href="../part4.html#e4p71s">정리 71 주석</a></td><td>"…그와 비슷한 사람에게 움직이지 않는 사람은 더욱 그렇지 않다"</td><td>"…그와 비슷한 다른 사람의 선물에 움직이지 않는 사람은 …"</td><td>라틴어 vel alterius similis는 "비슷한 다른 사람(의 선물)"입니다. 선물이 빠져 뜻이 어긋났습니다.</td></tr></tbody></table></div>
+<h3>그대로 둔 곳 (4부)</h3>
+<ul><li>정리 4 증명, 정리 36 주석 "그는 이렇게 답을 얻어야 한다"(라틴어 Is hoc sibi responsum habeat의 직역), 정리 56 주석의 교만·자기비하 논증: 투박하지만 라틴어와 일치합니다.</li><li>정리 62 주석, 정리 18 주석(이성의 명령), 정리 37 주석 1·2(국가·정의): 길지만 문장 구조가 분명하고 라틴어와 일치합니다.</li></ul>
+<h2>5부 재검토 (고친 곳 4항목, 약 20곳)</h2>
+<div class="tw"><table><thead><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr></thead><tbody><tr><td><a href="../part5.html#e5p2d">정리 2 증명</a></td><td>"외부 원인의 관념이 따르는 기쁨이나 슬픔", "따라서 이것이 제거되면"</td><td>"외부 원인의 관념을 동반하는 기쁨이나 슬픔", "따라서 이 관념이 제거되면"</td><td>라틴어 concomitante idea causae externae. 3부 정동의 정의 6·7에서 "동반하는"으로 쓴 말과 맞췄습니다. "이것"은 기쁨·슬픔과 외부 원인의 관념 중 어느 쪽인지 모호했는데, 라틴어 hac(여성형)는 idea를 가리킵니다.</td></tr><tr><td><a href="../part5.html#e5p10">정리 10</a>과 증명</td><td>"우리 본성에 반대되는 정동들과 갈등하지 않는 동안에는" (2곳)</td><td>"…정동들에 시달리지 않는 동안에는"</td><td>conflictari. 4부에서 고친 것과 같은 유형입니다.</td></tr><tr><td>정리 <a href="../part5.html#e5p15d">15</a>·<a href="../part5.html#e5p18d">18</a>·<a href="../part5.html#e5p27d">27</a> 증명, <a href="../part5.html#e5p32d">32 증명</a>과 <a href="../part5.html#e5p32c">따름정리</a>, <a href="../part5.html#e5p33s">33 주석</a>, <a href="../part5.html#e5p35d">35 증명</a>, <a href="../part5.html#e5p36d">36 증명</a>과 <a href="../part5.html#e5p36s">주석</a></td><td>"신의 관념이 따르는 기쁨", "자기 자신의 관념이 따르고", "신의 관념이 원인으로서 따르는 가운데" 등</td><td>"신의 관념을 동반하는 기쁨", "자기 자신의 관념을 동반하고", "원인으로서의 신의 관념을 동반하며" 등</td><td>모두 라틴어 concomitante idea …입니다. "관념이 따른다"는 관념이 주어처럼 읽혀 문장이 끊기고, "신의 관념이 원인으로서 따른다"는 서술어로 쓰기 어색했습니다.</td></tr><tr><td><a href="../part5.html#e5p39d">정리 39 증명</a></td><td>"악한 정동들과 가장 적게 싸운다" (2곳)</td><td>"…정동들에 가장 적게 시달린다"</td><td>conflictari. 4부 정리 38에서 인용되는 같은 구문과 어휘를 맞췄습니다.</td></tr></tbody></table></div>
+<h3>그대로 둔 곳 (5부)</h3>
+<ul><li>정리 4 주석, 정리 10 주석, 정리 20 주석: 아주 길지만 문장 구조가 분명하고 라틴어와 일치합니다.</li><li>정리 23 주석의 "~때문이다"가 연이어 나오는 부분: 라틴어 Nam … enim을 그대로 따른 것입니다.</li><li>정리 41 주석 "자기 자신보다 운에 복종하려": 라틴어 sibi potius quam fortunae(자기에게보다 운에)의 뜻이 맞습니다.</li></ul>
+<h3>표기 (고치지 않음)</h3>
+<p>5부는 증명의 근거 표기가 "…이기 때문이다(정동의 정의 6과 7에 의해)"처럼 괄호 앞에 공백이 없는 곳과 "… (이 부의 정리 3에 의해)"처럼 공백이 있는 곳이 섞여 있습니다. 뜻과는 무관하고 다른 부는 공백을 둡니다. 한꺼번에 정리할지 정하면 기계적으로 바꿀 수 있습니다.</p>
+<h2>1부 재검토 (고친 곳 1)</h2>
+<div class="tw"><table><thead><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr></thead><tbody><tr><td><a href="../part1.html#e1p17s">정리 17 주석</a></td><td>"그들은 우리 안에서 최고의 완전성인 것보다 더 완전한 것을 신에게 돌릴 수 있는 것으로 알지 못한다고 말한다."</td><td>"그들은 신에게 돌릴 수 있는 것 가운데 우리 안에서 최고의 완전성인 것보다 더 완전한 것은 알지 못한다고 말하기 때문이다."</td><td>라틴어 nihil enim perfectius cognoscere sese aiunt quod Deo tribuere possunt quam id quod in nobis summa est perfectio. "~으로 알지 못한다"는 무엇을 모른다는 것인지 불분명했고, enim(왜냐하면)이 빠져 앞 문장(신의 본성에 최고의 지성과 자유로운 의지가 속한다고 증명할 수 있다고 생각하는 이유)과 이어지지 않았습니다.</td></tr></tbody></table></div>
+<h3>그대로 둔 곳 (1부)</h3>
+<ul><li>정리 12 증명 "서로 다른 속성으로 이루어져야 한다": 라틴어는 단수 diverso attributo(다른 속성)입니다. 부분이 원래 실체와 다른 속성을 가져야 한다는 뜻이라 "서로"가 약간 넓게 읽히지만, 이어지는 "여러 실체가 구성될 수 있게 되는데"와 맞아 그대로 둡니다.</li><li>정리 15 주석, 정리 17 주석, 정리 33 주석 2: 아주 길지만 라틴어의 논증 순서를 그대로 따랐고 문장 구조가 분명합니다.</li><li>정리 21 증명: 부정하는 가정을 되풀이하는 긴 문장이지만 라틴어와 일치합니다.</li><li>정리 28 주석 "자기 종류 안에서": non vero in suo genere를 그대로 옮긴 것입니다.</li></ul>
+<h2>되풀이된 문제 (다음 부를 읽을 때 볼 것)</h2>
+<ul><li><b>disponere / disponi</b>를 "처하게 하다"로 옮기면 어색합니다. 문맥에 따라 "기울게 하다", "마련하다", "…한 상태가 되다"로 옮깁니다. 3부 6곳, 4부 4곳을 고쳤습니다.</li><li><b>concomitante idea …</b>는 어디서나 "…의 관념을 동반하는"으로 옮깁니다. 5부에는 "관념이 따르는"으로 옮긴 곳이 많았습니다.</li><li><b>conflictari</b>를 "갈등하다"로 옮기면 정동이 하나뿐인 곳에서도 상반되는 둘이 있는 것처럼 읽힙니다. 4부는 대부분 "(정동에) 시달리다"가 맞습니다. 3부에서 상반되는 두 정동이 부딪치는 곳(마음의 동요)은 "갈등"이 맞으므로 구별해서 씁니다.</li><li><b>mox</b>("머지않아")를 "곧"으로 옮기면 "즉"과 헷갈립니다. 어순을 바꿔 "곧 보이겠듯이"로 씁니다.</li><li><b>지시어 "그/이"</b>가 앞의 두 대상 중 어느 쪽인지 모호한 곳이 많습니다. 라틴어의 대명사(ejus, horum 등)를 확인합니다.</li><li><b>조건절·삽입절의 주어</b>가 비는 곳이 있습니다.</li><li><b>determinare</b>는 맥락에 따라 "규정하다" 또는 "한정하다"입니다.</li></ul>
+<h2>정의·공리·요청과 3부 정동의 정의 설명 (고친 곳 1)</h2>
+<p>1~5부의 정의·공리·요청 전체(1부 정의 8·공리 7, 2부 정의 7·공리 5·요청 6, 3부 정의 3·요청 2, 4부 정의 8·공리 1, 5부 공리 2)와 3부 정동의 정의 48개의 설명, 정동의 일반적 정의와 설명을 읽고 라틴어와 대조했습니다.</p>
+<div class="tw"><table><thead><tr><th>위치</th><th>전</th><th>후</th><th>이유</th></tr></thead><tbody><tr><td><a href="../part3.html#e3aff29x">정동의 정의 29 설명</a></td><td>"우리는 지나치게 영예를 뽐내며 … 걷는 사람을 교만하다고 부르곤 한다"</td><td>"우리는, 지나치게 영예를 뽐내며 … 걷는 사람을 교만하다고 부르곤 한다"</td><td>라틴어는 qui nimis gloriatur …(지나치게 뽐내는 사람)를 교만하다고 부른다는 구조입니다. "우리는"에 이어져 우리가 뽐낸다는 뜻으로 읽힐 수 있어, 쉼표로 "사람"을 꾸미는 절임을 분명히 했습니다.</td></tr></tbody></table></div>
+<h3>그대로 둔 곳</h3>
+<ul><li>정동의 정의 1 설명, 28 설명, 48 설명: 아주 길지만 라틴어의 논증 순서를 따랐고 문장 구조가 분명합니다.</li><li>4부 정의 6: 이백 피트 예시를 포함해 길지만 라틴어와 일치합니다.</li><li>3부 요청 2, 4부 정의 5·8, 2부 정의 5 설명: 라틴어와 일치합니다.</li></ul>
+<h3>저자 주(각주)</h3>
+<p>『에티카』 한국어 번역에 딸린 각주는 1부 정의 5의 "라틴어 원문은 'Affectiones'이다" 하나뿐입니다(번역자 주). 따로 검토할 저자 주는 없습니다. 저자 주 31개는 『지성개선론』 번역에 있으며 이 기록의 범위 밖입니다.</p>
+<h2>다음에 읽을 곳</h2>
+<ul><li class="cb"><input type="checkbox" checked> 1부 정리·증명</li><li class="cb"><input type="checkbox" checked> 각 부의 정의·공리·요청, 3부 정동의 정의 설명</li><li class="cb"><input type="checkbox" checked> 저자 주(각주)</li><li class="cb"><input type="checkbox"> 5부 "(…에 의해)" 괄호 앞 공백 통일(선택)</li></ul><p class="note"><a href="index.html">← 노트 목록</a></p></div>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>
