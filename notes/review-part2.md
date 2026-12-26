@@ -34,7 +34,7 @@
 | 라틴어 | 지금 번역어 | 위치 | 확정 |
 |---|---|---|---|
 | mens | 정신 | 2부 전체 | [x] |
-| idea adaequata | 적합한 관념 | [E2D4](../ko/part2.md#e2d4) | [x] |
+| idea adaequata | 타당한 관념 | [E2D4](../ko/part2.md#e2d4) | [x] |
 | denominatio intrinseca | 내적 표지 | [E2D4](../ko/part2.md#e2d4) | [x] |
 | esse formale / objectivum | 형상적 존재 / 대상적 존재 | [E2P5](../ko/part2.md#e2p5) | [x] |
 | res singularis | 개별 사물 | [E2D7](../ko/part2.md#e2d7) | [x] |

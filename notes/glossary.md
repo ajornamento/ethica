@@ -49,8 +49,8 @@
 |---|---|---|---|---|---|
 | idea | idea | voorstelling | **관념** | | [E2D3](../en/part2.md#e2d3) |
 | ideatum | ideate, object | voorwerp (der voorstelling) | *관념된 것(관념의 대상)* | | [E1A6](../en/part1.md#e1a6) |
-| idea adaequata | adequate idea | adaequate voorstelling (A31) | *적합한 관념* | 흔히 "충분한 관념"으로도 번역 | [E2D4](../en/part2.md#e2d4) |
-| idea inadaequata | inadequate idea | inadaequate voorstelling | *부적합한 관념* | | [E2P35](../en/part2.md#e2p35) |
+| idea adaequata | adequate idea | adaequate voorstelling (A31) | *타당한 관념* | "적합한 관념"은 대상이 연상되어 피함. "충분한 관념"으로도 번역 | [E2D4](../en/part2.md#e2d4) |
+| idea inadaequata | inadequate idea | inadaequate voorstelling | *타당하지 않은 관념* | | [E2P35](../en/part2.md#e2p35) |
 | imaginatio | imagination, opinion | verbeelding / meening (eerste soort) | *상상(견해)* | 제1종 인식 | [E2P40s2](../en/part2.md#e2p40s2) |
 | ratio | reason | Rede (tweede soort) | *이성* | 제2종 인식 | [E2P40s2](../en/part2.md#e2p40s2) |
 | scientia intuitiva | intuition | intuïtieve weten (A41, derde soort) | **직관적 인식** | 제3종 인식 (**확정**) | [E2P40s2](../en/part2.md#e2p40s2) |

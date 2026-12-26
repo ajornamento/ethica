@@ -271,7 +271,7 @@
 | *infinitus, -a, -um* / *finitus* | 무한한 / 유한한 | 200 / 37 | |
 | *necessarius* / *contingens* | 필연적인 / 우연적인 | *necessario* 181 / 36 | *necessario* "필연적으로"(부사) |
 | *possibilis* / *impossibilis* | 가능한 / 불가능한 | 11 / 11 | *impossibile est ut ...* "…하는 것은 불가능하다" |
-| *adæquatus* / *inadæquatus* | 적합한 / 부적합한 | 115 / 41 | |
+| *adæquatus* / *inadæquatus* | 타당한 / 타당하지 않은 | 115 / 41 | |
 | *clarus* / *distinctus* / *confusus* | 명석한 / 판명한 / 혼란된 | 98 / 65 / 36 | *clare et distincte* "명석하고 판명하게" |
 | *verus* / *falsus* | 참된 / 거짓된 | | |
 | *absolutus* / *absolute* | 절대적인 / 절대적으로 | 80+ | *absolute infinitum* |

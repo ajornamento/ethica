@@ -333,7 +333,7 @@
 
 ### 5.1 정의
 
-*Per X intelligo Y* — "X란 Y라고 나는 이해한다." 에티카의 정의 형식. *intelligo*는 1인칭 단수 현재입니다. *voco, appello*(…라 부른다)도 정의 동사. [E3D1](../ko/part3.md#e3d1) *Causam adæquatam appello eam cujus effectus potest ... percipi* "적합한 원인이란 …한 것이라고 나는 부른다."
+*Per X intelligo Y* — "X란 Y라고 나는 이해한다." 에티카의 정의 형식. *intelligo*는 1인칭 단수 현재입니다. *voco, appello*(…라 부른다)도 정의 동사. [E3D1](../ko/part3.md#e3d1) *Causam adæquatam appello eam cujus effectus potest ... percipi* "타당한 원인이란 …한 것이라고 나는 부른다."
 
 ### 5.2 공리·정리
 
@@ -414,7 +414,7 @@
 
 > *Si itaque alicujus harum affectionum adæquata possimus esse causa, tum per affectum actionem intelligo, alias passionem.*
 
-*Si ... possimus*(접속법 현재, "…할 수 있다면") / *alicujus harum affectionum*(*aliquis*의 속격 + *hic*의 속격 복수: "이 촉발들 중 어떤 것의") / *adæquata ... causa*(*adæquata*는 *causa*와 떨어져 있지만 같은 여성 단수 주격이라 한 덩어리) / *tum ... intelligo*("그럴 때 나는 …로 이해한다") / *alias*("그렇지 않을 때는", *alias passionem*은 동사 *intelligo*가 생략). 번역: "그러므로 우리가 이 촉발들 가운데 어떤 것의 적합한 원인일 수 있다면, 그때 나는 정동을 능동으로, 그렇지 않을 때는 수동으로 이해한다."
+*Si ... possimus*(접속법 현재, "…할 수 있다면") / *alicujus harum affectionum*(*aliquis*의 속격 + *hic*의 속격 복수: "이 촉발들 중 어떤 것의") / *adæquata ... causa*(*adæquata*는 *causa*와 떨어져 있지만 같은 여성 단수 주격이라 한 덩어리) / *tum ... intelligo*("그럴 때 나는 …로 이해한다") / *alias*("그렇지 않을 때는", *alias passionem*은 동사 *intelligo*가 생략). 번역: "그러므로 우리가 이 촉발들 가운데 어떤 것의 타당한 원인일 수 있다면, 그때 나는 정동을 능동으로, 그렇지 않을 때는 수동으로 이해한다."
 
 **연습 6.** 『신학정치론』 서문의 첫 문장([TTP 0.1](../ttp/ko/ch00.md#ttp0p1)).
 
