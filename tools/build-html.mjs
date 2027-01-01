@@ -74,6 +74,25 @@ function inline(s, ctx) {
   return s;
 }
 
+// 해설 단락(원본 한 줄 = 한 단락)을 HTML로. 이어지는 "- "·"1. " 줄은 목록, "|" 줄은 표로 묶는다.
+function glossHtml(paras, ctx) {
+  const kind = (p) => (/^- /.test(p) ? 'ul' : /^\d+\. /.test(p) ? 'ol' : /^\|.*\|$/.test(p) ? 'table' : 'p');
+  let out = '';
+  for (let i = 0; i < paras.length;) {
+    const k = kind(paras[i]);
+    if (k === 'p') { out += `<p>${inline(paras[i++], ctx)}</p>`; continue; }
+    const run = [];
+    while (i < paras.length && kind(paras[i]) === k) run.push(paras[i++]);
+    if (k === 'table') {
+      const rows = run.filter((r) => !/^[|\s:-]+$/.test(r)).map((r) => r.slice(1, -1).split('|').map((c) => c.trim()));
+      out += '<table>' + rows.map((r, n) => '<tr>' + r.map((c) => (n ? `<td>${inline(c, ctx)}</td>` : `<th>${inline(c, ctx)}</th>`)).join('') + '</tr>').join('') + '</table>';
+    } else {
+      out += `<${k}>` + run.map((r) => `<li>${inline(r.replace(/^(-|\d+\.) /, ''), ctx)}</li>`).join('') + `</${k}>`;
+    }
+  }
+  return out;
+}
+
 function col(cls, blk, doc, ctx) {
   if (!blk) return `<div class="${cls} none"><p>—</p></div>`;
   const ps = blk.paras.map((p, i) => `<p>${i === 0 ? `<span class="lb">${inline(blk.label, ctx)}</span> ` : ''}${inline(p, ctx)}</p>`);
@@ -194,7 +213,7 @@ function buildPart(n, log) {
   const withGloss = (koHtml, id) => {
     const g = glMap.get(id);
     if (!g || !g.paras.length) return koHtml;
-    const body = g.paras.map((p) => `<p>${inline(p, ctx)}</p>`).join('');
+    const body = glossHtml(g.paras, ctx);
     return koHtml.replace(/<\/div>$/, () => `<details class="gloss"><summary>해설</summary>${body}</details></div>`);
   };
   // 논증 구조(logic/partN.md): 번역문 바로 아래, 해설 앞에 접이식으로 붙인다. 파일이 없으면 건너뛴다.
