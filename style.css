@@ -78,6 +78,9 @@ details.gloss { margin: .2rem 0 .6rem; padding: .3rem .8rem; background: var(--p
 details.gloss summary { cursor: pointer; color: var(--accent); font-weight: bold; font-size: .9em; user-select: none; }
 details.gloss[open] summary { margin-bottom: .3rem; }
 details.gloss p { margin: 0 0 .5em; }
+details.gloss ul, details.gloss ol { margin: 0 0 .5em; padding-left: 1.4em; }
+details.gloss table { border-collapse: collapse; margin: 0 0 .5em; }
+details.gloss th, details.gloss td { border: 1px solid var(--accent); padding: .2rem .6rem; text-align: left; }
 body.no-gl details.gloss { display: none; }
 details.logic { margin: .2rem 0 .6rem; padding: .3rem .8rem; background: var(--panel); border-left: 3px solid var(--muted); border-radius: 0 6px 6px 0; font-size: .93em; line-height: 1.7; }
 details.logic summary { cursor: pointer; color: var(--muted); font-weight: bold; font-size: .9em; user-select: none; }
