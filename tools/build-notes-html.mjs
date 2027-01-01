@@ -8,8 +8,8 @@ const GROUPS = [
   ['자가 점검', [['quiz-part1', '1부 문제'], ['quiz-part2', '2부 문제'], ['quiz-part3', '3부 문제'], ['quiz-part4', '4부 문제'], ['quiz-part5', '5부 문제']]],
   ['번역 검토 노트', [['review-part1', '1부 검토 노트'], ['review-part2', '2부 검토 노트'], ['review-part3', '3부 검토 노트'], ['review-part4', '4부 검토 노트'], ['review-part5', '5부 검토 노트'], ['review-all', '1~5부 전체 검토'], ['review-log', '번역 재검토 기록']]],
   ['라틴어', [['latin-grammar', '라틴어 독해 1: 기능어와 구문'], ['latin-vocab', '라틴어 독해 2: 빈출 어휘']]],
-  ['신학정치론', [['ttp-guide', '신학정치론으로 읽는 에티카'], ['ttp-ethica-map', '신학정치론 ↔ 에티카 대응표'], ['ttp-terms', '신학정치론 번역어 노트'], ['ttp-alignment', '영어·라틴어 단락 대조']]],
   ['지성개선론', [['tdie-ethica-map', '지성개선론 ↔ 에티카 대응표'], ['tdie-terms', '지성개선론 번역어 노트']]],
+  ['신학정치론', [['ttp-guide', '신학정치론으로 읽는 에티카'], ['ttp-ethica-map', '신학정치론 ↔ 에티카 대응표'], ['ttp-terms', '신학정치론 번역어 노트'], ['ttp-alignment', '영어·라틴어 단락 대조']]],
   ['참고', [['dependency-map', '정리 의존 관계 지도']]],
 ];
 
