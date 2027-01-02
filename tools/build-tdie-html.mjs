@@ -1,5 +1,5 @@
 // tdie/ko·en·la/tdie.md → html/tdie/chNN.html (build-html.mjs 가 불러 쓴다). 의존성 없음. 같은 입력이면 같은 출력.
-// 절(§N, 앵커 tdieN)마다 한국어·영어·라틴어를 한 블록에 나란히 둔다. 저자 주(tdienK)는 본문에서 처음 가리키는 장 끝에 둔다.
+// 절(§N, 앵커 tdieN)마다 한국어·영어·라틴어를 한 블록에 나란히 둔다. 저자 주(tdienK)는 본문에서 처음 가리키는 절 바로 아래에 둔다(가리키는 절이 없으면 장 끝).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -49,6 +49,19 @@ export function buildTdie({ ROOT, OUT, shell, esc, log }) {
   const noteKey = (id) => (id.match(/^tdien(\d+)$/) ? +id.slice(5) : 1e6 + id.length);
   noteIds.sort((a, b) => noteKey(a) - noteKey(b) || a.localeCompare(b));
 
+  // 절 id → 그 절이 처음 가리키는 저자 주(주가 다시 가리키는 주 포함)
+  const under = new Map(), placed = new Set();
+  for (const id of secIds) {
+    const queue = [id], found = [];
+    for (let i = 0; i < queue.length; i++) {
+      for (const map of [ko, en]) for (const p of map.blocks.get(queue[i])?.paras ?? []) for (const m of p.matchAll(/\]\(#(tdien\w+)\)/g)) {
+        if (!noteIds.includes(m[1]) || placed.has(m[1]) || chapOf.get(m[1]) !== chapOf.get(id)) continue;
+        placed.add(m[1]); found.push(m[1]); queue.push(m[1]);
+      }
+    }
+    under.set(id, found);
+  }
+
   const known = new Set([...secIds, ...noteIds]);
   const href = (id, ch) => (chapOf.get(id) === ch ? `#${id}` : `ch${pad(chapOf.get(id) + 1)}.html#${id}`);
 
@@ -83,22 +96,25 @@ export function buildTdie({ ROOT, OUT, shell, esc, log }) {
     html.push(`<div class="parthead"><h1>${esc(chName(ch))}</h1><p class="sub">${esc(laTitle)}</p></div>`);
     html.push('<p class="note">『지성개선론』 한국어 번역(저본: 라틴어, 참고: 영어 Elwes 역). 절 번호(§)는 라틴어·영어가 같고, 저자 주는 본문에 나오는 순서로 번호를 붙였습니다. 번역 노트: <a href="../notes/tdie-terms.html">번역어 노트</a> · <a href="../notes/tdie-ethica-map.html">에티카 대응표</a></p>');
     const toc = ['<div><b>절</b>'];
+    const pushNote = (id, cls) => {
+      html.push(`<div class="blk${cls}" id="${id}">${col('ko', ko.blocks.get(id), ch, '')}<div class="side">${col('en', en.blocks.get(id), ch, '')}${col('la', la.blocks.get(id), ch, '')}</div></div>`);
+      if (ko.blocks.get(id)) idx.push([`tdie/ch${pad(ch + 1)}`, id, `지성개선론 ${shortName(ch)} ${labelOf(id)}`, plain(ko.blocks.get(id)), '']);
+      stat.blocks++;
+    };
     for (const id of secs) {
       const lb = labelOf(id);
       toc.push(`<a href="#${id}">${lb}</a>`);
       html.push(`<div class="blk" id="${id}">${col('ko', ko.blocks.get(id), ch, lb)}<div class="side">${col('en', en.blocks.get(id), ch, '')}${col('la', la.blocks.get(id), ch, '')}</div></div>`);
       idx.push([`tdie/ch${pad(ch + 1)}`, id, `지성개선론 ${lb}`, plain(ko.blocks.get(id)), '']);
       stat.blocks++;
+      for (const n of under.get(id)) pushNote(n, ' authnote');
     }
     toc.push('</div>');
-    if (notes.length) {
+    if (notes.length) toc.push(`<div><b>저자 주</b>${notes.map((id) => `<a href="#${id}">${esc(labelOf(id))}</a>`).join('')}</div>`);
+    const rest = notes.filter((id) => !placed.has(id));
+    if (rest.length) {
       html.push('<h2 class="sec" id="tdie-notes">저자 주<small>Notae · Spinoza\'s Endnotes</small></h2>');
-      toc.push(`<div><b><a href="#tdie-notes">저자 주</a></b>${notes.map((id) => `<a href="#${id}">${esc(labelOf(id))}</a>`).join('')}</div>`);
-      for (const id of notes) {
-        html.push(`<div class="blk" id="${id}">${col('ko', ko.blocks.get(id), ch, '')}<div class="side">${col('en', en.blocks.get(id), ch, '')}${col('la', la.blocks.get(id), ch, '')}</div></div>`);
-        if (ko.blocks.get(id)) idx.push([`tdie/ch${pad(ch + 1)}`, id, `지성개선론 ${shortName(ch)} ${labelOf(id)}`, plain(ko.blocks.get(id)), '']);
-        stat.blocks++;
-      }
+      for (const id of rest) pushNote(id, '');
     }
     const pg = (x) => (x >= 0 && x < nCh ? { href: `ch${pad(x + 1)}.html`, label: shortName(x) } : null);
     const prev = ch - 1, next = ch + 1;

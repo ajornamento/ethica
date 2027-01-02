@@ -53,6 +53,8 @@ h3.item { margin: 1.6rem 0 .1rem; font-size: .8rem; letter-spacing: .05em; color
 }
 .blk + .blk { border-top: 1px dashed var(--line); }
 .blk:target { animation: flash 3s ease-out; }
+/* 지성개선론 저자 주: 가리키는 절 바로 아래에 작게 */
+.blk.authnote { margin: 0 0 .6rem 1.4rem; background: var(--panel); border-top: 0; border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; font-size: .9em; }
 @keyframes flash { from { background: var(--flash); } to { background: transparent; } }
 .blk p { margin: 0 0 .7em; }
 .blk .ko p { font-size: 1.05em; }
